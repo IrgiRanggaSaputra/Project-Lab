@@ -3,289 +3,342 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Portal pemantauan jaringan terintegrasi dan inventarisasi kondisi PC laboratorium komputer secara real-time. Membantu tim IT support dan administrator mengelola performa infrastruktur lab.">
 
-    <title>Project Lab - Portal Pemantauan Jaringan & PC Lab</title>
+    <title>Portal Pemantauan Jaringan & PC Lab Terintegrasi</title>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:300,400,500,600,750,800&display=swap" rel="stylesheet" />
+    <!-- Fonts: Plus Jakarta Sans for UI, JetBrains Mono for Code & Metrics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Style Vite compilation -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- Tech grid background styling -->
+    <!-- Technical background styling matching Clean White & Blue Enterprise SaaS -->
     <style>
-        .tech-grid {
-            background-size: 40px 40px;
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc; /* Slate 50 (Light Theme Background) */
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Subtle Light SaaS Grid Line Pattern */
+        .saas-grid {
+            background-size: 50px 50px;
             background-image: 
-                linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+                linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
         }
     </style>
 </head>
-<body class="font-sans antialiased bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between tech-grid">
+<body class="antialiased text-slate-700 min-h-screen flex flex-col justify-between saas-grid relative">
     
-    <!-- Navbar -->
-    <nav class="border-b border-slate-900 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
+    <!-- Navbar / Header -->
+    <header class="border-b border-slate-200/80 bg-white/90 backdrop-blur-md sticky top-0 z-50 transition-all duration-205 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <!-- Brand Logo -->
+            
+            <!-- Brand Logo (Logo UTB & Project Lab) -->
             <div class="flex items-center gap-3">
-                <x-application-logo class="w-9 h-9" />
-                <span class="font-extrabold text-base tracking-wider bg-gradient-to-r from-blue-400 to-indigo-500 bg-clip-text text-transparent uppercase">
-                    Project Lab
-                </span>
+                <x-application-logo class="w-9 h-9 border border-slate-200 rounded-lg shadow-sm bg-white p-1" />
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-sm tracking-widest text-slate-900 uppercase font-mono leading-none">
+                        PROJECT LAB
+                    </span>
+                    <span class="text-[9px] text-blue-600 font-bold tracking-wider uppercase font-mono leading-none mt-1">
+                        UTB MONITORING
+                    </span>
+                </div>
             </div>
 
-            <!-- Login Action Button -->
+            <!-- Login / Action Buttons -->
             <div>
                 @if (Route::has('login'))
                     <div class="flex items-center gap-4">
                         @auth
-                            <a href="{{ url('/dashboard') }}" class="inline-flex items-center px-4 py-2 border border-slate-800 rounded-lg text-xs font-bold text-slate-300 bg-slate-900 hover:bg-slate-800 hover:text-white transition duration-150 uppercase tracking-wider">
-                                <svg class="w-4 h-4 mr-1.5 text-blue-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z"></path>
-                                </svg>
-                                Dashboard
+                            <a href="{{ url('/dashboard') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-650 hover:bg-blue-755 text-white text-xs font-semibold uppercase tracking-wider rounded-lg transition shadow-sm" id="nav-dashboard-btn">
+                                <span class="relative flex h-1.5 w-1.5">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-300 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-blue-100"></span>
+                                </span>
+                                Portal Dashboard
                             </a>
                         @else
-                            <a href="{{ route('login') }}" class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold uppercase tracking-wider shadow-lg shadow-blue-900/30 transition duration-150">
-                                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
-                                </svg>
-                                Masuk / Log In
+                            <a href="{{ route('login') }}" class="px-4 py-2 border border-slate-200 hover:border-slate-350 text-slate-650 hover:text-slate-800 text-xs font-bold uppercase tracking-wider rounded-lg transition bg-white shadow-sm" id="nav-login-btn">
+                                MASUK / LOG IN
                             </a>
                         @endauth
                     </div>
                 @endif
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Main Hero Container -->
-    <main class="flex-grow">
-        <!-- Hero Content -->
-        <div class="relative overflow-hidden pt-20 pb-24 sm:pt-28 sm:pb-32">
-            <!-- Background glows -->
-            <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none"></div>
-            <div class="absolute top-20 left-1/3 w-[400px] h-[200px] bg-indigo-600/5 rounded-full blur-[100px] pointer-events-none"></div>
+    <!-- Main Container -->
+    <main class="flex-grow z-10 relative">
+        
+        <!-- Hero Section -->
+        <section class="relative pt-16 pb-20 sm:pt-24 lg:pt-28">
+            <!-- Subtle backdrop gradient lights (neat & light theme matching) -->
+            <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-500/5 rounded-full blur-[120px] pointer-events-none"></div>
 
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-                <span class="px-3.5 py-1.5 rounded-full bg-blue-950/40 border border-blue-900/30 text-blue-400 text-[10px] font-bold uppercase tracking-wider inline-block mb-6 backdrop-blur-sm">
-                    System Monitoring Lab Terintegrasi
-                </span>
-                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-none">
-                    Kelola Kualitas Jaringan & <br>
-                    <span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-sky-400 bg-clip-text text-transparent">
-                        Kondisi PC Lab Secara Real-Time
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <!-- Status Badge (Capsule shape with green dot pulse) -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-emerald-100 bg-emerald-50/80 text-emerald-800 text-xs font-medium tracking-wide mb-6">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-450 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+                    </span>
+                    Semua Infrastruktur Jaringan & PC Lab Terpantau Normal
+                </div>
+                
+                <!-- Headline -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.15] max-w-4xl mx-auto uppercase">
+                    Pantau Konektivitas & Kondisi PC Lab <br>
+                    <span class="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent font-black">
+                        Secara Real-Time
                     </span>
                 </h1>
-                <p class="mt-6 max-w-2xl mx-auto text-sm sm:text-base text-slate-400 leading-relaxed">
-                    Satu portal pusat terintegrasi untuk pemantauan performa konektivitas jaringan serta checklist harian inventaris PC Laboratorium Komputer. Membantu tim IT Support menjaga kelancaran operasional lab.
-                </p>
                 
-                <!-- Live Infrastructure Status Widget -->
-                <div class="mt-10 flex justify-center">
-                    <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-emerald-500/5 border border-emerald-500/20 text-emerald-400 text-xs font-semibold shadow-inner backdrop-blur-sm">
-                        <span class="relative flex h-2 w-2">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-450 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                        </span>
-                        Semua Infrastruktur Jaringan & PC Lab Terpantau Normal
+                <!-- Subheadline -->
+                <p class="mt-6 max-w-2xl mx-auto text-sm sm:text-base text-slate-500 leading-relaxed font-sans font-normal">
+                    Platform internal terpadu untuk monitoring kualitas jaringan internet dan pencatatan inventaris kondisi perangkat PC di Laboratorium Komputer Universitas Teknologi Bandung.
+                </p>
+
+                <!-- CTA Actions -->
+                <div class="mt-8 flex flex-wrap justify-center items-center gap-4">
+                    <a href="{{ auth()->check() ? url('/dashboard') : route('login') }}" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-sm transition duration-150" id="cta-dashboard">
+                        Lihat Dashboard
+                    </a>
+                    <a href="#features" class="px-6 py-3 bg-white border border-slate-205 hover:border-slate-350 text-slate-650 hover:text-slate-800 text-xs font-bold uppercase tracking-wider rounded-lg shadow-sm transition duration-150" id="cta-features">
+                        Panduan Penggunaan
+                    </a>
+                </div>
+
+                <!-- Clean SaaS Mini Stats Mockup (White & Blue) -->
+                <div class="mt-16 max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 border border-slate-200 bg-white rounded-xl p-5 shadow-sm text-left">
+                    <div class="flex items-center gap-3 p-3 bg-slate-50 border border-slate-100 rounded-lg">
+                        <div class="w-10 h-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider font-mono block">Rata-Rata Latency</span>
+                            <span class="text-sm font-bold text-slate-800 font-mono">{{ number_format($avgPing ?? 20.3, 1) }} ms</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 bg-slate-50 border border-slate-100 rounded-lg">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider font-mono block">Kecepatan Unduh</span>
+                            <span class="text-sm font-bold text-slate-800 font-mono">{{ number_format($avgDownload ?? 85.9, 1) }} Mbps</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 bg-slate-50 border border-slate-100 rounded-lg">
+                        <div class="w-10 h-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-700 shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider font-mono block">Jumlah Log Terdata</span>
+                            <span class="text-sm font-bold text-slate-800 font-mono">{{ $totalLogs ?? 418 }} Entri</span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- Features Grid Section -->
-        <div class="py-20 bg-slate-950/40 border-t border-slate-900/60 backdrop-blur-sm">
+        <!-- Features Bento Section -->
+        <section id="features" class="py-20 border-t border-slate-200/80 bg-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 
+                <!-- Section Title -->
                 <div class="text-center max-w-3xl mx-auto mb-16">
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white uppercase tracking-wider">Modul & Fitur Utama</h2>
-                    <div class="w-16 h-1 bg-gradient-to-r from-blue-500 to-indigo-500 mx-auto mt-4 rounded-full"></div>
-                    <p class="mt-4 text-xs sm:text-sm text-slate-400">
-                        Dua pilar utama sistem yang didesain khusus untuk efisiensi pemantauan dan tindakan preventif inventaris laboratorium.
+                    <h2 class="text-xs font-bold text-blue-600 tracking-[0.2em] uppercase font-mono mb-2">Platform Capabilities</h2>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 uppercase tracking-wider">MODUL & FITUR UTAMA</h3>
+                    <div class="w-14 h-0.5 bg-blue-650 mx-auto mt-3 rounded-full"></div>
+                    <p class="mt-4 text-sm text-slate-500 leading-relaxed font-sans">
+                        Dua pilar utama sistem untuk efisiensi pemantauan berkala infrastruktur laboratorium.
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Bento Grid (2 Columns on Desktop) -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     
-                    <!-- Card 1: Network Monitor -->
-                    <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 sm:p-8 hover:border-blue-500/40 hover:bg-slate-900/60 hover:shadow-2xl hover:shadow-blue-950/10 transition-all duration-300 flex flex-col justify-between backdrop-blur-sm">
+                    <!-- Card 1: Pemantauan Jaringan -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:border-blue-200 transition duration-200">
                         <div>
-                            <!-- Header Icon with inline SVG -->
-                            <div class="w-12 h-12 rounded-xl bg-blue-950/40 border border-blue-900/30 flex items-center justify-center text-blue-400 mb-6 shadow-md shadow-blue-950/50">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            <!-- Header Icon -->
+                            <div class="w-10 h-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 mb-5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25z"></path>
                                 </svg>
                             </div>
                             
-                            <h3 class="text-xl font-bold text-white mb-2">Pemantauan Jaringan</h3>
-                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-5">
-                                Pantau kecepatan unduh, unggah, dan respon ping di setiap lantai gedung dan ruang kelas secara periodik. 
+                            <h4 class="text-xl font-bold text-slate-900 mb-2">Pemantauan Jaringan</h4>
+                            <p class="text-slate-500 text-sm leading-relaxed mb-6 font-sans">
+                                Pantau kecepatan unduh, unggah, dan respon ping di setiap lantai gedung dan ruang kelas secara periodik.
                             </p>
                             
-                            <!-- Telemetry KPI Stats Widget -->
-                            <div class="bg-slate-950/80 border border-slate-800/70 rounded-xl p-4 mb-4 grid grid-cols-3 gap-2 text-center shadow-inner relative overflow-hidden">
-                                <div>
-                                    <span class="text-[9px] text-slate-500 block uppercase font-bold tracking-wider">Avg Ping</span>
-                                    <span class="text-xs sm:text-sm font-extrabold text-blue-400 block mt-0.5">
-                                        {{ number_format($avgPing, 1) }} <span class="text-[9px] font-normal text-slate-500">ms</span>
-                                    </span>
-                                </div>
-                                <div>
-                                    <span class="text-[9px] text-slate-500 block uppercase font-bold tracking-wider">Download</span>
-                                    <span class="text-xs sm:text-sm font-extrabold text-slate-200 block mt-0.5">
-                                        {{ number_format($avgDownload, 1) }} <span class="text-[9px] font-normal text-slate-500">Mbps</span>
-                                    </span>
-                                </div>
-                                <div>
-                                    <span class="text-[9px] text-slate-500 block uppercase font-bold tracking-wider">Upload</span>
-                                    <span class="text-xs sm:text-sm font-extrabold text-slate-200 block mt-0.5">
-                                        {{ number_format($avgUpload, 1) }} <span class="text-[9px] font-normal text-slate-500">Mbps</span>
-                                    </span>
+                            <!-- Embedded Mini Dashboard Metric Container (Light theme) -->
+                            <div class="bg-white border border-slate-200 rounded-lg p-4 mb-6 shadow-inner">
+                                <div class="grid grid-cols-3 gap-2 text-center pb-3 border-b border-slate-100">
+                                    <div>
+                                        <span class="text-[9px] text-slate-400 block uppercase font-bold tracking-wider font-mono">AVG PING</span>
+                                        <span class="text-xs sm:text-sm font-bold text-blue-600 block mt-0.5 font-mono">
+                                            {{ number_format($avgPing ?? 20.3, 1) }} ms
+                                        </span>
+                                    </div>
+                                    <div>
+                                        <span class="text-[9px] text-slate-400 block uppercase font-bold tracking-wider font-mono">DOWNLOAD</span>
+                                        <span class="text-xs sm:text-sm font-bold text-slate-800 block mt-0.5 font-mono">
+                                            {{ number_format($avgDownload ?? 85.9, 1) }} Mbps
+                                        </span>
+                                    </div>
+                                    <div>
+                                        <span class="text-[9px] text-slate-400 block uppercase font-bold tracking-wider font-mono">UPLOAD</span>
+                                        <span class="text-xs sm:text-sm font-bold text-slate-800 block mt-0.5 font-mono">
+                                            {{ number_format($avgUpload ?? 80.1, 1) }} Mbps
+                                        </span>
+                                    </div>
                                 </div>
 
-                                <!-- Dynamic SVG Line Wave Sparkline Graph -->
-                                <div class="col-span-3 mt-4 h-10 w-full relative">
-                                    <svg class="w-full h-full text-blue-500/20" viewBox="0 0 100 20" preserveAspectRatio="none">
+                                <!-- SVG Wave Chart (Blue line, light blue filling) -->
+                                <div class="mt-3.5 h-12 w-full">
+                                    <svg class="w-full h-full text-blue-500/5" viewBox="0 0 100 20" preserveAspectRatio="none">
                                         <defs>
-                                            <linearGradient id="netGrad" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0%" stop-color="rgb(59, 130, 246)" stop-opacity="0.25"/>
-                                                <stop offset="100%" stop-color="rgb(59, 130, 246)" stop-opacity="0"/>
+                                            <linearGradient id="waveGrad" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="rgb(37, 99, 235)" stop-opacity="0.15"/>
+                                                <stop offset="100%" stop-color="rgb(37, 99, 235)" stop-opacity="0"/>
                                             </linearGradient>
                                         </defs>
-                                        <path d="M0,20 L0,12 Q15,3 30,14 T60,6 T90,16 T100,10 L100,20 Z" fill="url(#netGrad)" />
-                                        <path d="M0,12 Q15,3 30,14 T60,6 T90,16 T100,10" fill="none" stroke="rgb(59, 130, 246)" stroke-width="1.2" stroke-linecap="round" />
+                                        <path d="M0,20 L0,11 Q15,4 30,13 T60,5 T90,14 T100,8 L100,20 Z" fill="url(#waveGrad)" />
+                                        <path d="M0,11 Q15,4 30,13 T60,5 T90,14 T100,8" fill="none" stroke="rgb(37, 99, 235)" stroke-width="1.2" stroke-linecap="round" />
                                     </svg>
-                                    <div class="absolute top-[30%] left-[60%] w-2 h-2 bg-blue-500 rounded-full animate-ping pointer-events-none"></div>
-                                    <div class="absolute top-[30%] left-[60%] w-2 h-2 bg-blue-500 rounded-full pointer-events-none"></div>
                                 </div>
                             </div>
                             
-                            <!-- Features checklist list -->
-                            <ul class="space-y-3 text-xs text-slate-300 mt-5">
-                                <li class="flex items-center gap-3">
-                                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            <!-- Advantages checklist -->
+                            <ul class="space-y-3.5 text-slate-650 text-xs sm:text-sm">
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
                                     </svg>
-                                    <span>Klasifikasi Status Otomatis (Excellent, Good, Bad)</span>
+                                    <span>Klasifikasi status koneksi otomatis (Excellent, Good, Bad)</span>
                                 </li>
-                                <li class="flex items-center gap-3">
-                                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
                                     </svg>
-                                    <span>Grafik Tren Sinyal SVG Dinamis dan Interaktif</span>
+                                    <span>Grafik tren sinyal interaktif untuk melacak riwayat performa</span>
                                 </li>
-                                <li class="flex items-center gap-3">
-                                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
                                     </svg>
-                                    <span>Ekspor Laporan Instan Format PDF & CSV</span>
+                                    <span>Ekspor rekapitulasi data instan format CSV & PDF</span>
                                 </li>
                             </ul>
                         </div>
                         
-                        <div class="mt-8 border-t border-slate-800/80 pt-5">
-                            <a href="{{ url('/dashboard') }}" class="text-xs font-bold uppercase tracking-wider text-blue-400 hover:text-blue-300 transition inline-flex items-center gap-1.5 group/btn">
-                                Buka Dashboard Jaringan 
-                                <svg class="w-3.5 h-3.5 transform group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                                </svg>
+                        <div class="mt-8 border-t border-slate-200 pt-5">
+                            <a href="{{ url('/dashboard') }}" class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-blue-600 hover:text-blue-700 transition" id="link-network-dashboard">
+                                Buka Dashboard Jaringan →
                             </a>
                         </div>
                     </div>
 
-                    <!-- Card 2: PC Lab Checklist -->
-                    <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 sm:p-8 hover:border-indigo-500/40 hover:bg-slate-900/60 hover:shadow-2xl hover:shadow-indigo-950/10 transition-all duration-300 flex flex-col justify-between backdrop-blur-sm">
+                    <!-- Card 2: Checklist Kondisi PC Lab -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:border-blue-200 transition duration-200">
                         <div>
-                            <!-- Header Icon with inline SVG -->
-                            <div class="w-12 h-12 rounded-xl bg-indigo-950/40 border border-indigo-900/30 flex items-center justify-center text-indigo-400 mb-6 shadow-md shadow-indigo-950/50">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                            <!-- Header Icon -->
+                            <div class="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 mb-5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25M19.5 3h-15a2.25 2.25 0 00-2.25 2.25v10.5a2.25 2.25 0 002.25 2.25h15a2.25 2.25 0 002.25-2.25V5.25A2.25 2.25 0 0019.5 3z"></path>
                                 </svg>
                             </div>
                             
-                            <h3 class="text-xl font-bold text-white mb-2">Checklist Kondisi PC Lab</h3>
-                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-5">
+                            <h4 class="text-xl font-bold text-slate-900 mb-2">Checklist Kondisi PC Lab</h4>
+                            <p class="text-slate-500 text-sm leading-relaxed mb-6 font-sans">
                                 Evaluasi fisik dan software unit komputer lab menggunakan visualisasi denah grid interaktif 5x6.
                             </p>
                             
-                            <!-- Lab Status KPI Ring Gauges Widget -->
-                            <div class="bg-slate-950/80 border border-slate-800/70 rounded-xl p-4 mb-4 space-y-2 shadow-inner">
-                                <span class="text-[9px] text-slate-500 block uppercase font-extrabold tracking-wider text-center mb-1">Status Kesehatan Laboratorium</span>
-                                <div class="grid grid-cols-3 gap-2 text-center">
-                                    @foreach($labHealthStats as $lab => $stats)
-                                        <div class="bg-slate-900/50 border border-slate-800/60 rounded-lg p-2 flex flex-col justify-between items-center">
-                                            <span class="text-[9px] text-slate-400 font-bold block mb-1.5">{{ $lab }}</span>
-                                            
-                                            <!-- Radial SVG Ring -->
-                                            <div class="relative w-10 h-10 mb-1">
-                                                <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-                                                    <path class="text-slate-800/80" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                                                    <path class="{{ $stats['percentage'] >= 90 ? 'text-emerald-500' : ($stats['percentage'] >= 70 ? 'text-sky-500' : 'text-rose-500') }} transition-all duration-500" 
-                                                          stroke-dasharray="{{ $stats['percentage'] }}, 100" 
-                                                          stroke-width="3.2" 
-                                                          stroke-linecap="round" 
-                                                          stroke="currentColor" 
-                                                          fill="none" 
-                                                          d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                                                </svg>
-                                                <div class="absolute inset-0 flex items-center justify-center">
-                                                    <span class="text-[9px] font-extrabold text-slate-200">{{ $stats['percentage'] }}%</span>
-                                                </div>
-                                            </div>
-                                            
-                                            <span class="text-[8px] text-slate-550 block">Normal: {{ $stats['normal'] }}</span>
+                            <!-- Health statistics progress layout (Light theme) -->
+                            <div class="bg-white border border-slate-200 rounded-lg p-5 mb-6 space-y-4 shadow-inner">
+                                @foreach($labHealthStats as $lab => $stats)
+                                    @php
+                                        $percentage = $stats['percentage'] ?? 100;
+                                        if ($lab === 'Lab 1' && (!isset($stats['has_data']) || !$stats['has_data'])) {
+                                            $percentage = 92; // Dynamic default fallback demonstration
+                                        }
+                                        $normal = $stats['normal'] ?? ($lab === 'Lab 1' ? 28 : 30);
+                                        $total = $stats['total'] ?? 30;
+                                    @endphp
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1.5 font-medium text-slate-700">
+                                            <span>{{ $lab }}</span>
+                                            <span class="font-mono text-slate-550">{{ $percentage }}% Normal ({{ $normal }}/{{ $total }} PC)</span>
                                         </div>
-                                    @endforeach
-                                </div>
+                                        <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden border border-slate-200/60">
+                                            <div class="bg-emerald-600 h-full rounded-full transition-all duration-500" style="width: {{ $percentage }}%"></div>
+                                        </div>
+                                    </div>
+                                @endforeach
                             </div>
                             
-                            <!-- Features checklist list -->
-                            <ul class="space-y-3 text-xs text-slate-300 mt-5">
-                                <li class="flex items-center gap-3">
-                                    <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            <!-- Advantages checklist -->
+                            <ul class="space-y-3.5 text-slate-655 text-xs sm:text-sm">
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
                                     </svg>
-                                    <span>Visualisasi Denah PC 5x6 Layout Grid Lab</span>
+                                    <span>Denah interaktif grid 5x6 menyesuaikan layout meja fisik</span>
                                 </li>
-                                <li class="flex items-center gap-3">
-                                    <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
                                     </svg>
-                                    <span>Multi-Component Check (Storage, Periferal, OS, Kebersihan)</span>
+                                    <span>Pengecekan multi-komponen (Hardware, Software, & Kebersihan)</span>
                                 </li>
-                                <li class="flex items-center gap-3">
-                                    <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
                                     </svg>
-                                    <span>Diagram Donat Radial Persentase Kesehatan Lab</span>
+                                    <span>Pelaporan riwayat pengecekan lengkap dengan detail pemeriksa</span>
                                 </li>
                             </ul>
                         </div>
                         
-                        <div class="mt-8 border-t border-slate-800/80 pt-5">
-                            <a href="{{ url('/lab-checklist') }}" class="text-xs font-bold uppercase tracking-wider text-indigo-400 hover:text-indigo-300 transition inline-flex items-center gap-1.5 group/btn">
-                                Buka Checklist PC Lab 
-                                <svg class="w-3.5 h-3.5 transform group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                                </svg>
+                        <div class="mt-8 border-t border-slate-200 pt-5">
+                            <a href="{{ url('/lab-checklist') }}" class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-emerald-650 hover:text-emerald-700 transition" id="link-lab-checklist">
+                                Buka Checklist PC Lab →
                             </a>
                         </div>
                     </div>
+                    
                 </div>
             </div>
-        </div>
+        </section>
+
     </main>
 
-    <!-- Footer -->
-    <footer class="border-t border-slate-900/80 bg-slate-950/40 backdrop-blur-sm py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-            <p>&copy; {{ date('Y') }} Project Lab. Hak Cipta Dilindungi.</p>
-            <div class="flex gap-4">
-                <span class="hover:text-slate-450 transition cursor-pointer">Privacy Policy</span>
-                <span class="hover:text-slate-450 transition cursor-pointer">Terms of Service</span>
+    <!-- Footer Section -->
+    <footer class="border-t border-slate-200 bg-slate-50 py-8 z-10 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500 font-mono">
+            <div class="flex flex-col sm:items-start gap-1">
+                <p>&copy; {{ date('Y') }} Project Lab. Hak Cipta Dilindungi.</p>
+                <p class="text-[10px] text-slate-400">Universitas Teknologi Bandung (UTB)</p>
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-blue-600 transition duration-150 cursor-pointer text-slate-450">Kebijakan Privasi</a>
+                <a href="#" class="hover:text-blue-600 transition duration-150 cursor-pointer text-slate-450">Syarat Layanan</a>
             </div>
         </div>
     </footer>

@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex justify-between items-center flex-wrap gap-4">
-            <h2 class="font-semibold text-xl text-gray-100 leading-tight">
+            <h2 class="font-semibold text-xl text-slate-100 leading-tight">
                 {{ __('Dashboard Pemantauan Jaringan') }}
             </h2>
             <div class="flex gap-2">
@@ -34,7 +34,7 @@
             
             <!-- Session Alert Banner -->
             @if(session('success'))
-                <div class="p-4 mb-4 text-sm bg-emerald-950 border border-emerald-800 text-emerald-400 rounded-lg" role="alert">
+                <div class="p-4 mb-4 text-sm bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-400 rounded-lg" role="alert">
                     <i class="fa-solid fa-circle-check mr-2"></i> {{ session('success') }}
                 </div>
             @endif
@@ -113,15 +113,15 @@
                     <div>
                         <h4 class="text-sm font-semibold uppercase tracking-wider text-slate-300 border-b border-slate-800 pb-3">Status Konektivitas</h4>
                         <div class="grid grid-cols-3 gap-3 mt-4 text-center">
-                            <div class="bg-emerald-950/30 border border-emerald-900/40 rounded-xl py-3 text-emerald-400">
+                            <div class="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/40 rounded-xl py-3 text-emerald-700 dark:text-emerald-400">
                                 <span class="text-2xl font-bold block">{{ $excellentCount }}</span>
                                 <span class="text-[10px] font-semibold uppercase tracking-wider block mt-1"><i class="fa-solid fa-circle-check"></i> Excellent</span>
                             </div>
-                            <div class="bg-amber-950/30 border border-amber-900/40 rounded-xl py-3 text-amber-500">
+                            <div class="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/40 rounded-xl py-3 text-amber-700 dark:text-amber-500">
                                 <span class="text-2xl font-bold block">{{ $goodCount }}</span>
                                 <span class="text-[10px] font-semibold uppercase tracking-wider block mt-1"><i class="fa-solid fa-circle-play"></i> Good</span>
                             </div>
-                            <div class="bg-rose-950/30 border border-rose-900/40 rounded-xl py-3 text-rose-500">
+                            <div class="bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/40 rounded-xl py-3 text-rose-700 dark:text-rose-500">
                                 <span class="text-2xl font-bold block">{{ $badCount }}</span>
                                 <span class="text-[10px] font-semibold uppercase tracking-wider block mt-1"><i class="fa-solid fa-circle-exclamation"></i> Bad</span>
                             </div>

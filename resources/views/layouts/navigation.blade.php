@@ -33,7 +33,33 @@
             </div>
 
             <!-- Settings Dropdown -->
-            <div class="hidden sm:flex sm:items-center sm:ms-6">
+            <div class="hidden sm:flex sm:items-center sm:ms-6 flex-row gap-2">
+                <!-- Theme Toggle Button -->
+                <div x-data="{ theme: document.documentElement.classList.contains('light') ? 'light' : 'dark' }">
+                    <button @click="
+                        if (theme === 'light') {
+                            document.documentElement.classList.remove('light');
+                            document.documentElement.classList.add('dark');
+                            localStorage.setItem('color-theme', 'dark');
+                            theme = 'dark';
+                        } else {
+                            document.documentElement.classList.remove('dark');
+                            document.documentElement.classList.add('light');
+                            localStorage.setItem('color-theme', 'light');
+                            theme = 'light';
+                        }
+                    " type="button" class="text-slate-400 hover:text-slate-200 focus:outline-none p-2 rounded-lg hover:bg-slate-800 transition duration-150 ease-in-out" title="Ganti Tema">
+                        <!-- Sun Icon (shows when theme is 'dark') -->
+                        <svg x-show="theme === 'dark'" class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
+                        </svg>
+                        <!-- Moon Icon (shows when theme is 'light') -->
+                        <svg x-show="theme === 'light'" class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+                </div>
+
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
                         <button class="inline-flex items-center px-3 py-2 border border-slate-800 text-sm leading-4 font-medium rounded-md text-slate-350 bg-slate-950/50 hover:text-white hover:bg-slate-800 focus:outline-none transition ease-in-out duration-150">
@@ -105,9 +131,34 @@
 
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-slate-800">
-            <div class="px-4">
-                <div class="font-medium text-base text-slate-200">{{ Auth::user()->name }}</div>
-                <div class="font-medium text-sm text-slate-400">{{ Auth::user()->email }}</div>
+            <div class="px-4 flex items-center justify-between">
+                <div>
+                    <div class="font-medium text-base text-slate-200">{{ Auth::user()->name }}</div>
+                    <div class="font-medium text-sm text-slate-400">{{ Auth::user()->email }}</div>
+                </div>
+                <!-- Toggle Button for Mobile -->
+                <div x-data="{ theme: document.documentElement.classList.contains('light') ? 'light' : 'dark' }">
+                    <button @click="
+                        if (theme === 'light') {
+                            document.documentElement.classList.remove('light');
+                            document.documentElement.classList.add('dark');
+                            localStorage.setItem('color-theme', 'dark');
+                            theme = 'dark';
+                        } else {
+                            document.documentElement.classList.remove('dark');
+                            document.documentElement.classList.add('light');
+                            localStorage.setItem('color-theme', 'light');
+                            theme = 'light';
+                        }
+                    " type="button" class="text-slate-400 hover:text-slate-200 focus:outline-none p-2 rounded-lg hover:bg-slate-800 transition duration-150 ease-in-out" title="Ganti Tema">
+                        <svg x-show="theme === 'dark'" class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
+                        </svg>
+                        <svg x-show="theme === 'light'" class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+                </div>
             </div>
 
             <div class="mt-3 space-y-1">

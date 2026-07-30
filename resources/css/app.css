@@ -1,3 +1,39 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  /* Default coordinates match standard Tailwind Slate colors (Dark Mode values by default) */
+  --color-slate-50: 248 250 252;
+  --color-slate-100: 241 245 249;
+  --color-slate-200: 226 232 240;
+  --color-slate-300: 203 213 225;
+  --color-slate-350: 160 174 192;
+  --color-slate-400: 148 163 184;
+  --color-slate-500: 100 116 139;
+  --color-slate-600: 71 85 105;
+  --color-slate-700: 51 65 85;
+  --color-slate-800: 30 41 59;
+  --color-slate-850: 23 33 51;
+  --color-slate-900: 15 23 42;
+  --color-slate-950: 2 6 23;
+}
+
+/* Light mode inversion: only active under .theme-adaptive container when html has .light class */
+html.light .theme-adaptive,
+.light .theme-adaptive {
+  --color-slate-950: 248 250 252; /* bg-slate-950 becomes light slate background */
+  --color-slate-900: 255 255 255; /* bg-slate-900 becomes pure white card background */
+  --color-slate-850: 241 245 249; /* bg-slate-850 becomes light gray */
+  --color-slate-800: 226 232 240; /* border-slate-800 becomes light gray border */
+  --color-slate-700: 203 213 225; /* border-slate-700 becomes slightly darker gray border */
+  --color-slate-600: 148 163 184; /* slate-600 */
+  --color-slate-500: 100 116 139; /* slate-500 */
+  --color-slate-400: 71 85 105;   /* text-slate-400 becomes darker muted text */
+  --color-slate-350: 51 65 85;    /* text-slate-350 becomes dark slate text */
+  --color-slate-300: 30 41 59;    /* text-slate-300 becomes dark slate text */
+  --color-slate-200: 15 23 42;    /* text-slate-200 becomes very dark text */
+  --color-slate-100: 2 6 23;      /* text-slate-100 becomes near black high contrast text */
+  --color-slate-50: 2 6 23;       /* text-slate-50 becomes near black high contrast text */
+}
+

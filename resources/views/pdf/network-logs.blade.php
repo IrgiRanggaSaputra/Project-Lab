@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Laporan Kualitas Jaringan</title>
+    <title>Laporan Pemantauan Jaringan</title>
     <style>
         body {
             font-family: sans-serif;
@@ -97,7 +97,6 @@
 <body>
     <div class="header">
         <h1>LAPORAN PEMANTAUAN KUALITAS JARINGAN</h1>
-        <p>Project Lab Portal - Rekapitulasi Data Log Pengujian</p>
     </div>
 
     <div class="meta-info">
@@ -145,7 +144,7 @@
     </table>
 
     <div class="footer">
-        Laporan Pemantauan Kualitas Jaringan Portal - Halaman 1 dari 1
+        Laporan Pemantauan Jaringan
     </div>
 </body>
 </html>

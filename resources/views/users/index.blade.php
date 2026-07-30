@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex justify-between items-center flex-wrap gap-4">
-            <h2 class="font-semibold text-xl text-gray-100 leading-tight">
+            <h2 class="font-semibold text-xl text-slate-100 leading-tight">
                 {{ __('Manajemen Akun User') }}
             </h2>
             <button type="button" onclick="openAddModal()" class="inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-500 active:bg-blue-700 focus:outline-none focus:border-blue-700 focus:ring ring-blue-300 disabled:opacity-25 transition ease-in-out duration-150">
@@ -18,19 +18,19 @@
             
             <!-- Notification Banners -->
             @if(session('success'))
-                <div class="p-4 mb-4 text-sm bg-emerald-950 border border-emerald-800 text-emerald-400 rounded-lg" role="alert">
+                <div class="p-4 mb-4 text-sm bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-400 rounded-lg" role="alert">
                     <i class="fa-solid fa-circle-check mr-2"></i> {{ session('success') }}
                 </div>
             @endif
 
             @if(session('error'))
-                <div class="p-4 mb-4 text-sm bg-rose-950 border border-rose-800 text-rose-400 rounded-lg" role="alert">
+                <div class="p-4 mb-4 text-sm bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-400 rounded-lg" role="alert">
                     <i class="fa-solid fa-circle-exclamation mr-2"></i> {{ session('error') }}
                 </div>
             @endif
 
             @if ($errors->any())
-                <div class="p-4 mb-4 text-sm bg-rose-950 border border-rose-800 text-rose-400 rounded-lg" role="alert">
+                <div class="p-4 mb-4 text-sm bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-400 rounded-lg" role="alert">
                     <ul class="list-disc pl-5">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
