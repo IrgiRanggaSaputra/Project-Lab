@@ -137,9 +137,9 @@
                             <div class="grid grid-cols-5 gap-4">
                                 @foreach($pcList as $pc)
                                     <!-- 3. PC Node Card with Storage, Kebersihan, Keyboard/Mouse, Software subchecklists -->
-                                    <div class="pc-node bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/40 rounded-xl p-3 flex flex-col items-center justify-center gap-2 shadow transition-all duration-200 hover:scale-[1.03]" id="pc-card-{{ $pc }}">
+                                    <div onclick="openPcCheckModal('{{ $pc }}')" class="pc-node cursor-pointer bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/40 rounded-xl p-3 flex flex-col items-center justify-center gap-2 shadow transition-all duration-200 hover:scale-[1.03]" id="pc-card-{{ $pc }}" title="Klik untuk buka pop-up pengecekan {{ $pc }}">
                                         <div class="flex justify-between items-center w-full">
-                                            <button type="button" onclick="openPcHistoryModal('{{ $pc }}')" class="text-[10px] font-bold text-slate-300 hover:text-blue-400 hover:underline transition cursor-pointer flex items-center gap-1" title="Lihat detail riwayat PC ini">
+                                            <button type="button" onclick="event.stopPropagation(); openPcHistoryModal('{{ $pc }}')" class="text-[10px] font-bold text-slate-300 hover:text-blue-400 hover:underline transition cursor-pointer flex items-center gap-1" title="Lihat detail riwayat PC ini">
                                                 <span>{{ $pc }}</span>
                                                 <i class="fa-solid fa-clock-rotate-left text-[8px] opacity-60"></i>
                                             </button>
@@ -149,33 +149,41 @@
                                         <!-- Sub-components checklist pills -->
                                         <div class="grid grid-cols-4 gap-1 w-full mt-1.5">
                                             <!-- Storage Check (💾) -->
-                                            <label class="cursor-pointer flex flex-col items-center p-1 bg-slate-950/60 border border-slate-850 rounded hover:border-blue-500 transition relative" title="Storage">
+                                            <label onclick="event.stopPropagation()" class="cursor-pointer flex flex-col items-center p-1 bg-slate-950/60 border border-slate-850 rounded hover:border-blue-500 transition relative" title="Storage">
                                                 <input type="hidden" name="pc_status[{{ $pc }}][storage]" value="Broken">
                                                 <input type="checkbox" name="pc_status[{{ $pc }}][storage]" value="Normal" id="pc-{{ $pc }}-storage" checked onchange="updatePcNode('{{ $pc }}')" class="hidden">
                                                 <i class="fa-solid fa-database text-[10px] text-emerald-400" id="icon-{{ $pc }}-storage"></i>
                                             </label>
 
                                             <!-- Kebersihan Check (🧹) -->
-                                            <label class="cursor-pointer flex flex-col items-center p-1 bg-slate-950/60 border border-slate-850 rounded hover:border-blue-500 transition relative" title="Kebersihan">
+                                            <label onclick="event.stopPropagation()" class="cursor-pointer flex flex-col items-center p-1 bg-slate-950/60 border border-slate-850 rounded hover:border-blue-500 transition relative" title="Kebersihan">
                                                 <input type="hidden" name="pc_status[{{ $pc }}][kebersihan]" value="Broken">
                                                 <input type="checkbox" name="pc_status[{{ $pc }}][kebersihan]" value="Normal" id="pc-{{ $pc }}-kebersihan" checked onchange="updatePcNode('{{ $pc }}')" class="hidden">
                                                 <i class="fa-solid fa-broom text-[10px] text-emerald-400" id="icon-{{ $pc }}-kebersihan"></i>
                                             </label>
 
                                             <!-- Keyboard & Mouse Check (⌨️) -->
-                                            <label class="cursor-pointer flex flex-col items-center p-1 bg-slate-950/60 border border-slate-850 rounded hover:border-blue-500 transition relative" title="Keyboard & Mouse">
+                                            <label onclick="event.stopPropagation()" class="cursor-pointer flex flex-col items-center p-1 bg-slate-950/60 border border-slate-850 rounded hover:border-blue-500 transition relative" title="Keyboard & Mouse">
                                                 <input type="hidden" name="pc_status[{{ $pc }}][keyboard_mouse]" value="Broken">
                                                 <input type="checkbox" name="pc_status[{{ $pc }}][keyboard_mouse]" value="Normal" id="pc-{{ $pc }}-keyboard_mouse" checked onchange="updatePcNode('{{ $pc }}')" class="hidden">
                                                 <i class="fa-solid fa-keyboard text-[10px] text-emerald-400" id="icon-{{ $pc }}-keyboard_mouse"></i>
                                             </label>
 
                                             <!-- Software Check (⚙️) -->
-                                            <label class="cursor-pointer flex flex-col items-center p-1 bg-slate-950/60 border border-slate-850 rounded hover:border-blue-500 transition relative" title="Software">
+                                            <label onclick="event.stopPropagation()" class="cursor-pointer flex flex-col items-center p-1 bg-slate-950/60 border border-slate-850 rounded hover:border-blue-500 transition relative" title="Software">
                                                 <input type="hidden" name="pc_status[{{ $pc }}][software]" value="Broken">
                                                 <input type="checkbox" name="pc_status[{{ $pc }}][software]" value="Normal" id="pc-{{ $pc }}-software" checked onchange="updatePcNode('{{ $pc }}')" class="hidden">
                                                 <i class="fa-solid fa-gear text-[10px] text-emerald-400" id="icon-{{ $pc }}-software"></i>
                                             </label>
                                         </div>
+
+                                        <!-- Keterangan Kerusakan (muncul otomatis jika ada komponen Broken) -->
+                                        <input type="text"
+                                               onclick="event.stopPropagation()"
+                                               name="pc_status[{{ $pc }}][catatan_rusak]"
+                                               id="pc-{{ $pc }}-catatan"
+                                               placeholder="Rusaknya kenapa?"
+                                               class="hidden w-full mt-1 px-2 py-1 text-[10px] bg-slate-950 border border-rose-500/40 rounded text-slate-200 placeholder-slate-500 focus:ring-rose-500 focus:border-rose-500">
                                     </div>
                                 @endforeach
                             </div>
@@ -213,16 +221,33 @@
                                 $pcData = $log->pc_data ?? [];
                                 $normalCount = 0;
                                 $brokenCount = 0;
+                                $brokenList = [];
+                                $repairedList = [];
+                                $compLabels = [
+                                    'storage' => 'Storage',
+                                    'kebersihan' => 'Kebersihan',
+                                    'keyboard_mouse' => 'Keyboard & Mouse',
+                                    'software' => 'Software',
+                                ];
                                 foreach ($pcData as $pcName => $components) {
                                     $isPcBroken = false;
+                                    $brokenComps = [];
                                     if (is_array($components)) {
                                         foreach ($components as $comp => $status) {
                                             if ($status === 'Broken') {
                                                 $isPcBroken = true;
+                                                $brokenComps[] = $comp;
                                             }
                                         }
+                                        if (!empty($components['diperbaiki_pada'])) {
+                                            $repairedList[$pcName] = [
+                                                'tanggal' => $components['diperbaiki_pada'],
+                                                'catatan' => $components['catatan_perbaikan'] ?? 'Sudah diperbaiki',
+                                                'oleh' => $components['diperbaiki_oleh'] ?? '-',
+                                                'rusak_awal' => $components['catatan_rusak'] ?? null,
+                                            ];
+                                        }
                                     } else {
-                                        // Fallback for old simple data
                                         if ($components === 'Broken') {
                                             $isPcBroken = true;
                                         }
@@ -230,6 +255,11 @@
 
                                     if ($isPcBroken) {
                                         $brokenCount++;
+                                        $brokenList[$pcName] = [
+                                            'components' => $brokenComps,
+                                            'labels' => array_map(fn($c) => $compLabels[$c] ?? $c, $brokenComps),
+                                            'catatan_rusak' => is_array($components) ? ($components['catatan_rusak'] ?? '') : '',
+                                        ];
                                     } else {
                                         $normalCount++;
                                     }
@@ -260,6 +290,40 @@
                                         <span class="font-bold">{{ $brokenCount }}</span> Rusak
                                     </div>
                                 </div>
+
+                                @if(!empty($brokenList))
+                                    <div class="space-y-1.5 bg-rose-950/20 border border-rose-900/40 rounded-lg p-2.5">
+                                        <span class="font-semibold block text-rose-400 text-[9px] uppercase tracking-wider">Detail Kerusakan:</span>
+                                        @foreach($brokenList as $bPc => $bInfo)
+                                            <div class="flex items-start justify-between gap-2 text-[11px] bg-slate-900/70 p-2 rounded border border-slate-800">
+                                                <div>
+                                                    <span class="font-bold text-rose-300">{{ $bPc }}</span>
+                                                    <span class="text-slate-400">({{ implode(', ', $bInfo['labels']) }})</span>
+                                                    @if(!empty($bInfo['catatan_rusak']))
+                                                        <p class="text-slate-300 mt-0.5 italic">"{{ $bInfo['catatan_rusak'] }}"</p>
+                                                    @endif
+                                                </div>
+                                                <button type="button"
+                                                    onclick='openRepairModal({{ $log->id }}, @json($bPc), @json($bInfo["components"]), @json($bInfo["catatan_rusak"]))'
+                                                    class="shrink-0 px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-semibold transition">
+                                                    <i class="fa-solid fa-wrench mr-1"></i> Update Perbaikan
+                                                </button>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                @endif
+
+                                @if(!empty($repairedList))
+                                    <div class="space-y-1 bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-2.5">
+                                        <span class="font-semibold block text-emerald-400 text-[9px] uppercase tracking-wider">Riwayat Perbaikan:</span>
+                                        @foreach($repairedList as $rPc => $rInfo)
+                                            <div class="text-[11px] text-emerald-300">
+                                                <span class="font-bold">{{ $rPc }}</span>: {{ $rInfo['catatan'] }}
+                                                <span class="text-slate-400 text-[10px]">({{ \Carbon\Carbon::parse($rInfo['tanggal'])->format('d-m-Y') }} • {{ $rInfo['oleh'] }})</span>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                @endif
 
                                 @if($log->keterangan)
                                     <div class="text-[11px] text-slate-400 bg-slate-900 p-2 rounded border border-slate-800">
@@ -308,13 +372,19 @@
 
             // If any is unchecked/broken, the entire card is marked as Broken
             const isBroken = !storage.checked || !kebersihan.checked || !keyboardMouse.checked || !software.checked;
+            const catatanInput = document.getElementById(`pc-${pc}-catatan`);
 
             if (isBroken) {
-                card.className = 'pc-node bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/40 rounded-xl p-3 flex flex-col items-center justify-center gap-2 shadow transition-all duration-200 hover:scale-[1.03]';
+                card.className = 'pc-node cursor-pointer bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/40 rounded-xl p-3 flex flex-col items-center justify-center gap-2 shadow transition-all duration-200 hover:scale-[1.03]';
                 mainIcon.className = 'fa-solid fa-desktop text-[11px] text-rose-600 dark:text-rose-500';
+                if (catatanInput) catatanInput.classList.remove('hidden');
             } else {
-                card.className = 'pc-node bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/40 rounded-xl p-3 flex flex-col items-center justify-center gap-2 shadow transition-all duration-200 hover:scale-[1.03]';
+                card.className = 'pc-node cursor-pointer bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/40 rounded-xl p-3 flex flex-col items-center justify-center gap-2 shadow transition-all duration-200 hover:scale-[1.03]';
                 mainIcon.className = 'fa-solid fa-desktop text-[11px] text-emerald-600 dark:text-emerald-400';
+                if (catatanInput) {
+                    catatanInput.classList.add('hidden');
+                    catatanInput.value = '';
+                }
             }
         }
 
@@ -400,6 +470,20 @@
                         
                     const badgeText = (status) => status ? 'Normal' : 'Broken';
                     
+                    const catatanParts = [];
+                    if (typeof components === 'object' && components !== null) {
+                        if (components.catatan_rusak) {
+                            catatanParts.push(`Rusak: ${components.catatan_rusak}`);
+                        }
+                        if (components.catatan_perbaikan) {
+                            catatanParts.push(`Diperbaiki (${components.diperbaiki_pada || '-'}): ${components.catatan_perbaikan}`);
+                        }
+                    }
+                    if (log.keterangan) {
+                        catatanParts.push(log.keterangan);
+                    }
+                    const fullNote = catatanParts.length > 0 ? catatanParts.join(' | ') : '-';
+
                     const tr = document.createElement('tr');
                     tr.className = 'hover:bg-slate-900/40 border-b border-slate-800/50 transition';
                     tr.innerHTML = `
@@ -414,7 +498,7 @@
                                 ${isOverallNormal ? 'Normal' : 'Ada Kerusakan'}
                             </span>
                         </td>
-                        <td class="px-6 py-3.5 text-xs text-slate-400 max-w-[200px] truncate" title="${log.keterangan || '-'}">${log.keterangan || '-'}</td>
+                        <td class="px-6 py-3.5 text-xs text-slate-400 max-w-[260px]" title="${fullNote}">${fullNote}</td>
                     `;
                     tableBody.appendChild(tr);
                 }
@@ -439,7 +523,251 @@
                 modal.classList.add('hidden');
             }
         }
+
+        function openRepairModal(logId, pcName, brokenComponents, catatanRusak) {
+            const modal = document.getElementById('pc-repair-modal');
+            const form = document.getElementById('pc-repair-form');
+            const pcInput = document.getElementById('repair-pc-name');
+            const pcLabel = document.getElementById('repair-pc-label');
+            const reasonBox = document.getElementById('repair-broken-reason');
+            const compContainer = document.getElementById('repair-components-list');
+
+            if (!modal || !form) return;
+
+            form.action = `/lab-checklist/${logId}/repair`;
+            pcInput.value = pcName;
+            pcLabel.innerText = pcName;
+            reasonBox.innerText = catatanRusak ? catatanRusak : 'Tidak ada keterangan kerusakan spesifik.';
+
+            const labels = {
+                storage: 'Storage',
+                kebersihan: 'Kebersihan',
+                keyboard_mouse: 'Keyboard & Mouse',
+                software: 'Software'
+            };
+
+            compContainer.innerHTML = '';
+            (brokenComponents || []).forEach(comp => {
+                const label = document.createElement('label');
+                label.className = 'flex items-center gap-2.5 p-2.5 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer';
+                label.innerHTML = `
+                    <input type="checkbox" name="repaired_components[]" value="${comp}" checked class="rounded bg-slate-900 border-slate-700 text-emerald-600 focus:ring-emerald-500">
+                    <span class="text-xs font-medium text-slate-200">${labels[comp] || comp} (tandai Normal)</span>
+                `;
+                compContainer.appendChild(label);
+            });
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeRepairModal() {
+            const modal = document.getElementById('pc-repair-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        let activeCheckPc = null;
+
+        function openPcCheckModal(pcName) {
+            const modal = document.getElementById('pc-check-modal');
+            if (!modal) return;
+
+            activeCheckPc = pcName;
+            document.getElementById('check-modal-pc-name').innerText = pcName;
+
+            const storageEl = document.getElementById(`pc-${pcName}-storage`);
+            const kebersihanEl = document.getElementById(`pc-${pcName}-kebersihan`);
+            const keyboardEl = document.getElementById(`pc-${pcName}-keyboard_mouse`);
+            const softwareEl = document.getElementById(`pc-${pcName}-software`);
+            const catatanEl = document.getElementById(`pc-${pcName}-catatan`);
+
+            document.getElementById('modal-check-storage').checked = storageEl ? storageEl.checked : true;
+            document.getElementById('modal-check-kebersihan').checked = kebersihanEl ? kebersihanEl.checked : true;
+            document.getElementById('modal-check-keyboard_mouse').checked = keyboardEl ? keyboardEl.checked : true;
+            document.getElementById('modal-check-software').checked = softwareEl ? softwareEl.checked : true;
+            document.getElementById('modal-check-catatan').value = catatanEl ? catatanEl.value : '';
+
+            syncCheckModalBrokenState();
+            modal.classList.remove('hidden');
+        }
+
+        function syncCheckModalBrokenState() {
+            const anyBroken = !document.getElementById('modal-check-storage').checked
+                || !document.getElementById('modal-check-kebersihan').checked
+                || !document.getElementById('modal-check-keyboard_mouse').checked
+                || !document.getElementById('modal-check-software').checked;
+
+            const reasonWrap = document.getElementById('modal-check-reason-wrap');
+            if (anyBroken) {
+                reasonWrap.classList.remove('hidden');
+            } else {
+                reasonWrap.classList.add('hidden');
+                document.getElementById('modal-check-catatan').value = '';
+            }
+        }
+
+        function applyPcCheckModal() {
+            if (!activeCheckPc) return;
+
+            const storageEl = document.getElementById(`pc-${activeCheckPc}-storage`);
+            const kebersihanEl = document.getElementById(`pc-${activeCheckPc}-kebersihan`);
+            const keyboardEl = document.getElementById(`pc-${activeCheckPc}-keyboard_mouse`);
+            const softwareEl = document.getElementById(`pc-${activeCheckPc}-software`);
+            const catatanEl = document.getElementById(`pc-${activeCheckPc}-catatan`);
+
+            if (storageEl) storageEl.checked = document.getElementById('modal-check-storage').checked;
+            if (kebersihanEl) kebersihanEl.checked = document.getElementById('modal-check-kebersihan').checked;
+            if (keyboardEl) keyboardEl.checked = document.getElementById('modal-check-keyboard_mouse').checked;
+            if (softwareEl) softwareEl.checked = document.getElementById('modal-check-software').checked;
+            if (catatanEl) catatanEl.value = document.getElementById('modal-check-catatan').value.trim();
+
+            updatePcNode(activeCheckPc);
+            closePcCheckModal();
+        }
+
+        function closePcCheckModal() {
+            const modal = document.getElementById('pc-check-modal');
+            if (modal) modal.classList.add('hidden');
+            activeCheckPc = null;
+        }
     </script>
+
+    <!-- PC Check Pop-up Modal -->
+    <div id="pc-check-modal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+        <div class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity" onclick="closePcCheckModal()"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative rounded-xl bg-slate-900 border border-slate-800 p-6 shadow-2xl w-full max-w-md theme-adaptive">
+                <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-4">
+                    <h3 class="text-base font-semibold text-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-desktop text-blue-400"></i>
+                        <span>Pengecekan <span id="check-modal-pc-name" class="text-blue-400">PC-XX</span></span>
+                    </h3>
+                    <button type="button" onclick="closePcCheckModal()" class="text-slate-400 hover:text-slate-200">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <div class="space-y-2.5">
+                    <p class="text-xs text-slate-400 mb-2">Centang komponen yang kondisi <span class="text-emerald-400 font-semibold">Normal</span>, hilangkan centang jika <span class="text-rose-400 font-semibold">Broken / Rusak</span>:</p>
+
+                    <label class="flex items-center justify-between p-3 rounded-lg bg-slate-950 border border-slate-800 hover:border-blue-500/50 cursor-pointer transition">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-database text-blue-400 w-4 text-center"></i>
+                            <div>
+                                <span class="block text-sm font-medium text-slate-200">Storage</span>
+                                <span class="block text-[11px] text-slate-400">Kapasitas &amp; kesehatan SSD/HDD</span>
+                            </div>
+                        </div>
+                        <input type="checkbox" id="modal-check-storage" onchange="syncCheckModalBrokenState()" class="rounded bg-slate-900 border-slate-700 text-emerald-500 focus:ring-emerald-500 w-5 h-5">
+                    </label>
+
+                    <label class="flex items-center justify-between p-3 rounded-lg bg-slate-950 border border-slate-800 hover:border-blue-500/50 cursor-pointer transition">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-broom text-blue-400 w-4 text-center"></i>
+                            <div>
+                                <span class="block text-sm font-medium text-slate-200">Kebersihan</span>
+                                <span class="block text-[11px] text-slate-400">Monitor, casing, dan area meja</span>
+                            </div>
+                        </div>
+                        <input type="checkbox" id="modal-check-kebersihan" onchange="syncCheckModalBrokenState()" class="rounded bg-slate-900 border-slate-700 text-emerald-500 focus:ring-emerald-500 w-5 h-5">
+                    </label>
+
+                    <label class="flex items-center justify-between p-3 rounded-lg bg-slate-950 border border-slate-800 hover:border-blue-500/50 cursor-pointer transition">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-keyboard text-blue-400 w-4 text-center"></i>
+                            <div>
+                                <span class="block text-sm font-medium text-slate-200">Keyboard &amp; Mouse</span>
+                                <span class="block text-[11px] text-slate-400">Tombol, klik, dan koneksi USB</span>
+                            </div>
+                        </div>
+                        <input type="checkbox" id="modal-check-keyboard_mouse" onchange="syncCheckModalBrokenState()" class="rounded bg-slate-900 border-slate-700 text-emerald-500 focus:ring-emerald-500 w-5 h-5">
+                    </label>
+
+                    <label class="flex items-center justify-between p-3 rounded-lg bg-slate-950 border border-slate-800 hover:border-blue-500/50 cursor-pointer transition">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-gear text-blue-400 w-4 text-center"></i>
+                            <div>
+                                <span class="block text-sm font-medium text-slate-200">Software</span>
+                                <span class="block text-[11px] text-slate-400">OS, aplikasi lab, &amp; bebas game</span>
+                            </div>
+                        </div>
+                        <input type="checkbox" id="modal-check-software" onchange="syncCheckModalBrokenState()" class="rounded bg-slate-900 border-slate-700 text-emerald-500 focus:ring-emerald-500 w-5 h-5">
+                    </label>
+
+                    <div id="modal-check-reason-wrap" class="hidden pt-2">
+                        <label for="modal-check-catatan" class="block text-xs font-semibold uppercase tracking-wider text-rose-400 mb-1.5">Keterangan Kerusakan (Rusaknya Kenapa?)</label>
+                        <textarea id="modal-check-catatan" rows="2" placeholder="Contoh: Mouse klik kiri tidak berfungsi / PC blue screen..."
+                            class="w-full bg-slate-950 border border-rose-500/40 rounded-lg text-sm text-slate-200 focus:ring-rose-500 focus:border-rose-500 p-2.5"></textarea>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 border-t border-slate-800 pt-4 mt-5">
+                    <button type="button" onclick="const pc = activeCheckPc; closePcCheckModal(); if (pc) openPcHistoryModal(pc);"
+                        class="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-xs font-semibold text-slate-300 transition">
+                        <i class="fa-solid fa-clock-rotate-left mr-1"></i> Riwayat
+                    </button>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="closePcCheckModal()" class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">Batal</button>
+                        <button type="button" onclick="applyPcCheckModal()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs font-semibold text-white transition">
+                            <i class="fa-solid fa-check mr-1"></i> Terapkan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PC Repair Update Modal -->
+    <div id="pc-repair-modal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+        <div class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity" onclick="closeRepairModal()"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative rounded-xl bg-slate-900 border border-slate-800 p-6 shadow-2xl w-full max-w-md theme-adaptive">
+                <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-4">
+                    <h3 class="text-base font-semibold text-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-wrench text-emerald-400"></i>
+                        <span>Update Perbaikan <span id="repair-pc-label" class="text-emerald-400">PC-XX</span></span>
+                    </h3>
+                    <button type="button" onclick="closeRepairModal()" class="text-slate-400 hover:text-slate-200">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <form id="pc-repair-form" method="POST" class="space-y-4">
+                    @csrf
+                    @method('PATCH')
+                    <input type="hidden" name="pc_name" id="repair-pc-name">
+
+                    <div class="bg-rose-950/20 border border-rose-900/40 rounded-lg p-3">
+                        <span class="block text-[10px] font-semibold uppercase tracking-wider text-rose-400 mb-1">Keterangan Rusak Sebelumnya</span>
+                        <p id="repair-broken-reason" class="text-xs text-slate-300">-</p>
+                    </div>
+
+                    <div>
+                        <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Komponen yang Sudah Diperbaiki</span>
+                        <div id="repair-components-list" class="space-y-2"></div>
+                    </div>
+
+                    <div>
+                        <label for="repair-date" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Tanggal Diperbaiki</label>
+                        <input type="date" name="tanggal_perbaikan" id="repair-date" required value="{{ date('Y-m-d') }}"
+                            class="w-full bg-slate-950 border border-slate-800 rounded-lg text-sm text-slate-200 focus:ring-emerald-500 focus:border-emerald-500 p-2.5">
+                    </div>
+
+                    <div>
+                        <label for="repair-note" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Catatan Perbaikan</label>
+                        <textarea name="catatan_perbaikan" id="repair-note" rows="2" placeholder="Contoh: Keyboard diganti unit baru"
+                            class="w-full bg-slate-950 border border-slate-800 rounded-lg text-sm text-slate-200 focus:ring-emerald-500 focus:border-emerald-500 p-2.5"></textarea>
+                    </div>
+
+                    <div class="flex justify-end gap-2 border-t border-slate-800 pt-4">
+                        <button type="button" onclick="closeRepairModal()" class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">Batal</button>
+                        <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 rounded-lg text-xs font-semibold text-white transition">
+                            <i class="fa-solid fa-check mr-1"></i> Simpan Perbaikan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 
     <!-- PC History Modal -->
     <div id="pc-history-modal" class="fixed inset-0 z-50 overflow-y-auto hidden">

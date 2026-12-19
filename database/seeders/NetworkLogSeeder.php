@@ -15,32 +15,21 @@ class NetworkLogSeeder extends Seeder
         $locMap = \App\Models\Location::all()->pluck('id', 'nama_lokasi');
 
         $logs = [
-            // Monday (SENIN)
-            [ 'hari_group' => 'SENIN', 'tanggal' => null, 'hari' => 'Jumat', 'lokasi' => 'Lantai 1 - Lobby', 'status' => 'Excellent', 'ping' => 19.6, 'download' => 80.2, 'upload' => 14.7, 'keterangan' => '' ],
-            [ 'hari_group' => 'SENIN', 'tanggal' => null, 'hari' => 'Jumat', 'lokasi' => 'GD A Lantai 1 - Ruang Dosen', 'status' => 'Excellent', 'ping' => 19.1, 'download' => 101.2, 'upload' => 103.8, 'keterangan' => '' ],
-            [ 'hari_group' => 'SENIN', 'tanggal' => null, 'hari' => 'Kamis', 'lokasi' => 'GD A Lantai 2 - mushola', 'status' => 'Excellent', 'ping' => 21.0, 'download' => 91.6, 'upload' => 98.7, 'keterangan' => '' ],
-            [ 'hari_group' => 'SENIN', 'tanggal' => null, 'hari' => 'Kamis', 'lokasi' => 'GD A Lantai 3 - Ruang Rapat', 'status' => 'Excellent', 'ping' => 21.2, 'download' => 69.1, 'upload' => 61.4, 'keterangan' => '' ],
-            [ 'hari_group' => 'SENIN', 'tanggal' => null, 'hari' => 'Kamis', 'lokasi' => 'GD A Lantai 4 - Area Kelas', 'status' => 'Excellent', 'ping' => 21.3, 'download' => 81.4, 'upload' => 101.8, 'keterangan' => '' ],
-            [ 'hari_group' => 'SENIN', 'tanggal' => null, 'hari' => 'Kamis', 'lokasi' => 'GD B Lantai 1 - Lobby', 'status' => 'Excellent', 'ping' => 21.0, 'download' => 54.7, 'upload' => 83.3, 'keterangan' => '' ],
-            [ 'hari_group' => 'SENIN', 'tanggal' => null, 'hari' => 'Kamis', 'lokasi' => 'GD B Lantai 2 - Perpus', 'status' => 'Excellent', 'ping' => 20.0, 'download' => 18.9, 'upload' => 64.1, 'keterangan' => '' ],
-            [ 'hari_group' => 'SENIN', 'tanggal' => null, 'hari' => 'Kamis', 'lokasi' => 'GD B Lantai 2 - Dirdatin', 'status' => 'Excellent', 'ping' => 20.5, 'download' => 76.1, 'upload' => 74.3, 'keterangan' => '' ],
-            [ 'hari_group' => 'SENIN', 'tanggal' => null, 'hari' => 'Kamis', 'lokasi' => 'GD B Lantai 3 - Ruang Tengah', 'status' => 'Excellent', 'ping' => 20.0, 'download' => 109.3, 'upload' => 104.3, 'keterangan' => '' ],
+            [ 'lokasi' => 'AP-Kemahasiswaan', 'ping_ms' => 20, 'download_speed' => 80.2, 'upload_speed' => 14.7, 'jitter' => 1.2, 'packet_loss' => 0.0, 'status' => 'Excellent', 'source' => 'Manual', 'keterangan' => '' ],
+            [ 'lokasi' => 'AP-PERPUS', 'ping_ms' => 19, 'download_speed' => 101.2, 'upload_speed' => 103.8, 'jitter' => 0.8, 'packet_loss' => 0.0, 'status' => 'Excellent', 'source' => 'Auto-Ping', 'keterangan' => '' ],
+            [ 'lokasi' => 'AP-Mushola', 'ping_ms' => 21, 'download_speed' => 91.6, 'upload_speed' => 98.7, 'jitter' => 1.5, 'packet_loss' => 0.0, 'status' => 'Excellent', 'source' => 'Manual', 'keterangan' => '' ],
+            [ 'lokasi' => 'RuangRapat', 'ping_ms' => 21, 'download_speed' => 69.1, 'upload_speed' => 61.4, 'jitter' => 1.1, 'packet_loss' => 0.0, 'status' => 'Excellent', 'source' => 'Auto-Ping', 'keterangan' => '' ],
+            [ 'lokasi' => 'Ap-Sekretariat', 'ping_ms' => 21, 'download_speed' => 81.4, 'upload_speed' => 101.8, 'jitter' => 1.3, 'packet_loss' => 0.0, 'status' => 'Excellent', 'source' => 'Manual', 'keterangan' => '' ],
+            [ 'lokasi' => 'B201', 'ping_ms' => 21, 'download_speed' => 54.7, 'upload_speed' => 83.3, 'jitter' => 1.4, 'packet_loss' => 0.0, 'status' => 'Excellent', 'source' => 'Auto-Ping', 'keterangan' => '' ],
+            [ 'lokasi' => 'B101', 'ping_ms' => 20, 'download_speed' => 18.9, 'upload_speed' => 64.1, 'jitter' => 1.0, 'packet_loss' => 0.0, 'status' => 'Excellent', 'source' => 'Manual', 'keterangan' => '' ],
+            [ 'lokasi' => 'B203', 'ping_ms' => 21, 'download_speed' => 76.1, 'upload_speed' => 74.3, 'jitter' => 1.2, 'packet_loss' => 0.0, 'status' => 'Excellent', 'source' => 'Auto-Ping', 'keterangan' => '' ],
+            [ 'lokasi' => 'AP-Outdoor', 'ping_ms' => 20, 'download_speed' => 109.3, 'upload_speed' => 104.3, 'jitter' => 0.9, 'packet_loss' => 0.0, 'status' => 'Excellent', 'source' => 'Manual', 'keterangan' => '' ],
 
-            // Tuesday (SELASA)
-            [ 'hari_group' => 'SELASA', 'tanggal' => '2026-02-06', 'hari' => 'Jumat', 'lokasi' => 'Lantai 1 - Lobby', 'status' => 'Excellent', 'ping' => null, 'download' => null, 'upload' => null, 'keterangan' => '' ],
-            [ 'hari_group' => 'SELASA', 'tanggal' => '2026-02-06', 'hari' => 'Jumat', 'lokasi' => 'GD A Lantai 1 - Ruang Dosen', 'status' => 'Excellent', 'ping' => null, 'download' => null, 'upload' => null, 'keterangan' => '' ],
-            [ 'hari_group' => 'SELASA', 'tanggal' => '2026-02-06', 'hari' => 'Kamis', 'lokasi' => 'GD A Lantai 2 - mushola', 'status' => 'Excellent', 'ping' => null, 'download' => null, 'upload' => null, 'keterangan' => '' ],
-            [ 'hari_group' => 'SELASA', 'tanggal' => '2026-02-06', 'hari' => 'Kamis', 'lokasi' => 'GD A Lantai 3 - Ruang Rapat', 'status' => 'Bad', 'ping' => null, 'download' => null, 'upload' => null, 'keterangan' => 'Koneksi Bermasalah' ],
-            [ 'hari_group' => 'SELASA', 'tanggal' => '2026-02-06', 'hari' => 'Kamis', 'lokasi' => 'GD A Lantai 4 - Area Kelas', 'status' => 'Bad', 'ping' => null, 'download' => null, 'upload' => null, 'keterangan' => 'Sinyal Lemah' ],
-            [ 'hari_group' => 'SELASA', 'tanggal' => '2026-02-06', 'hari' => 'Kamis', 'lokasi' => 'GD B Lantai 1 - Lobby', 'status' => 'Excellent', 'ping' => null, 'download' => null, 'upload' => null, 'keterangan' => '' ],
-            [ 'hari_group' => 'SELASA', 'tanggal' => '2026-02-06', 'hari' => 'Kamis', 'lokasi' => 'GD B Lantai 2 - Perpus', 'status' => 'Bad', 'ping' => null, 'download' => null, 'upload' => null, 'keterangan' => 'Kabel Lan Putus' ],
-            [ 'hari_group' => 'SELASA', 'tanggal' => '2026-02-06', 'hari' => 'Kamis', 'lokasi' => 'GD B Lantai 2 - Dirdatin', 'status' => 'Excellent', 'ping' => null, 'download' => null, 'upload' => null, 'keterangan' => '' ],
-            [ 'hari_group' => 'SELASA', 'tanggal' => '2026-02-06', 'hari' => 'Kamis', 'lokasi' => 'GD B Lantai 3 - Ruang Tengah', 'status' => 'Bad', 'ping' => null, 'download' => null, 'upload' => null, 'keterangan' => 'RTO' ],
-
-            // Wednesday (RABU)
-            [ 'hari_group' => 'RABU', 'tanggal' => '2026-02-06', 'hari' => 'Jumat', 'lokasi' => 'Lantai 1 - Lobby', 'status' => 'Excellent', 'ping' => null, 'download' => null, 'upload' => null, 'keterangan' => '' ],
-            [ 'hari_group' => 'RABU', 'tanggal' => '2026-02-06', 'hari' => 'Jumat', 'lokasi' => 'GD A Lantai 1 - Ruang Dosen', 'status' => 'Excellent', 'ping' => null, 'download' => null, 'upload' => null, 'keterangan' => '' ],
-            [ 'hari_group' => 'RABU', 'tanggal' => '2026-02-06', 'hari' => 'Kamis', 'lokasi' => 'GD A Lantai 2 - mushola', 'status' => 'Excellent', 'ping' => null, 'download' => null, 'upload' => null, 'keterangan' => '' ]
+            // Bad quality logs
+            [ 'lokasi' => 'RuangRapat', 'ping_ms' => null, 'download_speed' => null, 'upload_speed' => null, 'jitter' => 0.0, 'packet_loss' => 100.0, 'status' => 'Bad', 'source' => 'Auto-Ping', 'keterangan' => 'Connection Timeout (RTO)' ],
+            [ 'lokasi' => 'AP-PERPUS', 'ping_ms' => 85, 'download_speed' => 2.1, 'upload_speed' => 0.5, 'jitter' => 12.4, 'packet_loss' => 5.5, 'status' => 'Bad', 'source' => 'Manual', 'keterangan' => 'Sinyal Lemah' ],
+            [ 'lokasi' => 'B101', 'ping_ms' => null, 'download_speed' => null, 'upload_speed' => null, 'jitter' => 0.0, 'packet_loss' => 100.0, 'status' => 'Bad', 'source' => 'Auto-Ping', 'keterangan' => 'Kabel LAN Terputus' ],
+            [ 'lokasi' => 'B203', 'ping_ms' => 72, 'download_speed' => 12.5, 'upload_speed' => 4.3, 'jitter' => 8.1, 'packet_loss' => 2.1, 'status' => 'Bad', 'source' => 'Auto-Ping', 'keterangan' => 'Jaringan Lambat' ]
         ];
 
         foreach ($logs as $log) {
@@ -48,14 +37,22 @@ class NetworkLogSeeder extends Seeder
             if ($lokasi_id) {
                 \App\Models\NetworkLog::create([
                     'lokasi_id' => $lokasi_id,
-                    'hari_group' => $log['hari_group'],
-                    'tanggal' => $log['tanggal'],
-                    'hari' => $log['hari'],
+                    'ping_ms' => $log['ping_ms'],
+                    'download_speed' => $log['download_speed'],
+                    'upload_speed' => $log['upload_speed'],
+                    'jitter' => $log['jitter'],
+                    'packet_loss' => $log['packet_loss'],
                     'status' => $log['status'],
-                    'ping' => $log['ping'],
-                    'download' => $log['download'],
-                    'upload' => $log['upload'],
-                    'keterangan' => $log['keterangan']
+                    'source' => $log['source'],
+                    'keterangan' => $log['keterangan'],
+                    
+                    // Seed legacy fields for dashboard / views compatibility
+                    'hari_group' => 'SENIN',
+                    'tanggal' => now()->format('Y-m-d'),
+                    'hari' => 'Senin',
+                    'ping' => $log['ping_ms'],
+                    'download' => $log['download_speed'],
+                    'upload' => $log['upload_speed'],
                 ]);
             }
         }

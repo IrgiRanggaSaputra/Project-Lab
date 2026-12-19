@@ -29,7 +29,7 @@
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <div class="py-12 bg-slate-950 min-h-screen text-slate-100">
+    <div class="py-12 bg-slate-950 min-h-screen text-slate-100" x-data="nmsDashboard()" x-init="init()">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
             
             <!-- Session Alert Banner -->
@@ -41,16 +41,20 @@
 
             <!-- KPI Cards Grid -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <!-- Total Logs Card -->
+                <!-- Total AP / Location Card -->
                 <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex justify-between items-center shadow-lg hover:border-blue-500 transition-all duration-300 relative overflow-hidden">
                     <div class="absolute left-0 top-0 bottom-0 w-1 bg-blue-600"></div>
                     <div>
-                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Total Pengujian</span>
-                        <h3 class="text-3xl font-bold mt-1 text-slate-100">{{ $totalLogs }}</h3>
-                        <span class="text-[10px] text-slate-500 block mt-1">Semua lokasi & hari</span>
+                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Access Point / Lokasi</span>
+                        <h3 class="text-3xl font-bold mt-1 text-slate-100">
+                            {{ $locations->count() }}
+                        </h3>
+                        <span class="text-[10px] text-slate-500 block mt-1">
+                            {{ $locations->where('is_monitored', true)->count() }} Lokasi Terpantau
+                        </span>
                     </div>
                     <div class="w-12 h-12 rounded-lg bg-blue-950/50 border border-blue-900/50 flex items-center justify-center text-blue-400 text-xl">
-                        <i class="fa-solid fa-database"></i>
+                        <i class="fa-solid fa-circle-nodes"></i>
                     </div>
                 </div>
 
@@ -60,7 +64,8 @@
                     <div>
                         <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Rata-rata Ping</span>
                         <h3 class="text-3xl font-bold mt-1 text-slate-100">
-                            {{ $avgPing !== null ? number_format($avgPing, 1) : '-' }}<span class="text-sm font-medium text-slate-500 ml-1">ms</span>
+                            {{ $avgPing !== null ? number_format($avgPing, 1) : '-' }}
+                            <span class="text-sm font-medium text-slate-500 ml-1">ms</span>
                         </h3>
                         <span class="text-[10px] block mt-1 {{ $avgPing !== null ? ($avgPing <= 40 ? 'text-emerald-400' : ($avgPing <= 65 ? 'text-amber-400' : 'text-rose-400')) : 'text-slate-500' }}">
                             Kategori: {{ $avgPing !== null ? ($avgPing <= 40 ? 'Excellent' : ($avgPing <= 65 ? 'Good' : 'Bad')) : '-' }}
@@ -71,38 +76,217 @@
                     </div>
                 </div>
 
-                <!-- Average Download Card -->
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex justify-between items-center shadow-lg hover:border-blue-500 transition-all duration-300 relative overflow-hidden">
-                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-blue-600"></div>
+                <!-- Average Download / Bandwidth Card -->
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex justify-between items-center shadow-lg hover:border-emerald-500 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-emerald-500"></div>
                     <div>
                         <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Rata-rata Download</span>
                         <h3 class="text-3xl font-bold mt-1 text-slate-100">
-                            {{ $avgDownload !== null ? number_format($avgDownload, 1) : '-' }}<span class="text-sm font-medium text-slate-500 ml-1">Mbps</span>
+                            {{ $avgDownload !== null ? number_format($avgDownload, 1) : '-' }}
+                            <span class="text-sm font-medium text-slate-500 ml-1">Mbps</span>
                         </h3>
-                        <span class="text-[10px] block mt-1 {{ $avgDownload !== null ? ($avgDownload >= 20 ? 'text-emerald-400' : ($avgDownload < 3 ? 'text-rose-400' : 'text-amber-400')) : 'text-slate-500' }}">
-                            Kategori: {{ $avgDownload !== null ? ($avgDownload >= 20 ? 'Baik' : ($avgDownload < 3 ? 'Buruk' : 'Normal')) : '-' }}
+                        <span class="text-[10px] text-slate-500 block mt-1">
+                            Upload: {{ $avgUpload !== null ? number_format($avgUpload, 1) : '-' }} Mbps
                         </span>
                     </div>
-                    <div class="w-12 h-12 rounded-lg bg-blue-950/50 border border-blue-900/50 flex items-center justify-center text-blue-400 text-xl">
-                        <i class="fa-solid fa-arrow-down"></i>
+                    <div class="w-12 h-12 rounded-lg bg-emerald-950/50 border border-emerald-900/50 flex items-center justify-center text-emerald-400 text-xl">
+                        <i class="fa-solid fa-cloud-arrow-down font-semibold"></i>
                     </div>
                 </div>
 
-                <!-- Average Upload Card -->
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex justify-between items-center shadow-lg hover:border-sky-500 transition-all duration-300 relative overflow-hidden">
-                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-sky-500"></div>
+                <!-- Total Logs Card -->
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex justify-between items-center shadow-lg hover:border-purple-500 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-purple-500"></div>
                     <div>
-                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Rata-rata Upload</span>
+                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Total Log Pengujian</span>
                         <h3 class="text-3xl font-bold mt-1 text-slate-100">
-                            {{ $avgUpload !== null ? number_format($avgUpload, 1) : '-' }}<span class="text-sm font-medium text-slate-500 ml-1">Mbps</span>
+                            {{ $totalLogs }}
                         </h3>
-                        <span class="text-[10px] block mt-1 {{ $avgUpload !== null ? ($avgUpload >= 20 ? 'text-emerald-400' : ($avgUpload < 3 ? 'text-rose-400' : 'text-amber-400')) : 'text-slate-500' }}">
-                            Kategori: {{ $avgUpload !== null ? ($avgUpload >= 20 ? 'Baik' : ($avgUpload < 3 ? 'Buruk' : 'Normal')) : '-' }}
+                        <span class="text-[10px] text-slate-500 block mt-1">
+                            {{ $excellentCount }} Excellent / {{ $badCount }} Bad
                         </span>
                     </div>
-                    <div class="w-12 h-12 rounded-lg bg-sky-950/50 border border-sky-900/50 flex items-center justify-center text-sky-400 text-xl">
-                        <i class="fa-solid fa-arrow-up"></i>
+                    <div class="w-12 h-12 rounded-lg bg-purple-950/50 border border-purple-900/50 flex items-center justify-center text-purple-400 text-xl">
+                        <i class="fa-solid fa-clipboard-list"></i>
                     </div>
+                </div>
+            </div>
+
+            <!-- MikroTik Router Resource Monitor Widget -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-800 pb-3">
+                    <h3 class="font-bold text-base text-slate-200 flex items-center">
+                        <i class="fa-solid fa-server text-blue-500 mr-2"></i> Router Gateway MikroTik Utama (Auto-Refresh 10s)
+                    </h3>
+                    <div class="flex items-center gap-2 text-xs text-slate-400 font-mono">
+                        <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                        MikroTik RouterOS API Active
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                    <!-- CPU Load -->
+                    <div class="bg-slate-950 border border-slate-850 rounded-lg p-4 flex flex-col justify-between hover:border-blue-500 transition duration-200">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">CPU Load</span>
+                            <span class="text-xs font-bold text-blue-400" x-text="router.cpu_load + '%'">0%</span>
+                        </div>
+                        <div class="mt-4">
+                            <div class="w-full bg-slate-850 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full transition-all duration-500" :style="'width: ' + router.cpu_load + '%'"></div>
+                            </div>
+                        </div>
+                        <span class="text-[10px] text-slate-500 mt-2 block">Pembebanan prosessor router</span>
+                    </div>
+
+                    <!-- RAM Usage -->
+                    <div class="bg-slate-950 border border-slate-850 rounded-lg p-4 flex flex-col justify-between hover:border-purple-550 transition duration-200">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">RAM Usage</span>
+                            <span class="text-xs font-bold text-purple-400" x-text="router.memory_usage + '%'">0%</span>
+                        </div>
+                        <div class="mt-4">
+                            <div class="w-full bg-slate-850 rounded-full h-2">
+                                <div class="bg-purple-600 h-2 rounded-full transition-all duration-500" :style="'width: ' + router.memory_usage + '%'"></div>
+                            </div>
+                        </div>
+                        <span class="text-[10px] text-slate-500 mt-2 block" x-text="'Sisa: ' + Math.round(router.free_memory / 1048576) + ' MB / ' + Math.round(router.total_memory / 1048576) + ' MB'">Sisa: 0 MB</span>
+                    </div>
+
+                    <!-- Bandwidth Speed -->
+                    <div class="bg-slate-950 border border-slate-850 rounded-lg p-4 flex flex-col justify-between hover:border-emerald-500 transition duration-200">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Bandwidth WAN</span>
+                            <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-400 px-1.5 py-0.5 rounded font-mono">{{ config('mikrotik.interface', 'ether1') }}</span>
+                        </div>
+                        <div class="mt-2 space-y-1">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-400"><i class="fa-solid fa-arrow-down text-emerald-400 mr-1.5"></i> Download</span>
+                                <span class="font-bold text-slate-200" x-text="router.formatted_download">0 bps</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-400"><i class="fa-solid fa-arrow-up text-blue-400 mr-1.5"></i> Upload</span>
+                                <span class="font-bold text-slate-200" x-text="router.formatted_upload">0 bps</span>
+                            </div>
+                        </div>
+                        <span class="text-[10px] text-slate-500 mt-2 block">Kecepatan traffic real-time</span>
+                    </div>
+
+                    <!-- Router Uptime -->
+                    <div class="bg-slate-950 border border-slate-850 rounded-lg p-4 flex flex-col justify-between hover:border-amber-500 transition duration-200">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Router Uptime</span>
+                            <i class="fa-solid fa-clock text-amber-500 text-xs"></i>
+                        </div>
+                        <div class="mt-4">
+                            <span class="text-sm font-bold text-slate-200 font-mono block truncate" x-text="router.uptime">Offline</span>
+                        </div>
+                        <span class="text-[10px] text-slate-500 mt-2 block">Durasi router menyala aktif</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VLAN & Client Live Monitor Widget -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-800 pb-3">
+                    <h3 class="font-bold text-base text-slate-200 flex items-center">
+                        <i class="fa-solid fa-network-wired text-indigo-500 mr-2"></i> VLAN & Client Live Monitor (Auto-Refresh 10s)
+                    </h3>
+                    <div class="flex items-center gap-3 w-full sm:w-auto">
+                        <div class="relative w-full sm:w-64">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                                <i class="fa-solid fa-magnifying-glass text-slate-500 text-xs"></i>
+                            </span>
+                            <input type="text" x-model="vlanSearch" placeholder="Cari nama VLAN atau ID..." class="w-full text-xs bg-slate-950 border border-slate-800 rounded-lg pl-9 pr-4 py-2 text-slate-300 placeholder-slate-600 focus:border-indigo-500 focus:ring-0 focus:outline-none transition">
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-slate-400 font-mono shrink-0">
+                            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse"></span>
+                            API Active
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VLAN list table -->
+                <div class="overflow-x-auto rounded-lg border border-slate-850">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-slate-950 text-slate-400 font-semibold border-b border-slate-850">
+                                <th class="p-3 cursor-pointer select-none hover:text-slate-205 transition" @click="toggleVlanSort('name')">
+                                    NAMA VLAN 
+                                    <template x-if="vlanSortKey === 'name'">
+                                        <i class="fa-solid fa-xs ml-1" :class="vlanSortAsc ? 'fa-arrow-down-a-z' : 'fa-arrow-up-z-a'"></i>
+                                    </template>
+                                </th>
+                                <th class="p-3 cursor-pointer select-none hover:text-slate-205 transition" @click="toggleVlanSort('vlan_id')">
+                                    VLAN ID
+                                    <template x-if="vlanSortKey === 'vlan_id'">
+                                        <i class="fa-solid fa-xs ml-1" :class="vlanSortAsc ? 'fa-arrow-up-1-9' : 'fa-arrow-down-9-1'"></i>
+                                    </template>
+                                </th>
+                                <th class="p-3 cursor-pointer select-none hover:text-slate-205 transition text-right" @click="toggleVlanSort('active_clients')">
+                                    CLIENT AKTIF
+                                    <template x-if="vlanSortKey === 'active_clients'">
+                                        <i class="fa-solid fa-xs ml-1" :class="vlanSortAsc ? 'fa-arrow-up-1-9' : 'fa-arrow-down-9-1'"></i>
+                                    </template>
+                                </th>
+                                <th class="p-3 cursor-pointer select-none hover:text-slate-205 transition text-right" @click="toggleVlanSort('rx')">
+                                    DOWNLOAD (RX)
+                                    <template x-if="vlanSortKey === 'rx'">
+                                        <i class="fa-solid fa-xs ml-1" :class="vlanSortAsc ? 'fa-arrow-up-1-9' : 'fa-arrow-down-9-1'"></i>
+                                    </template>
+                                </th>
+                                <th class="p-3 cursor-pointer select-none hover:text-slate-205 transition text-right" @click="toggleVlanSort('tx')">
+                                    UPLOAD (TX)
+                                    <template x-if="vlanSortKey === 'tx'">
+                                        <i class="fa-solid fa-xs ml-1" :class="vlanSortAsc ? 'fa-arrow-up-1-9' : 'fa-arrow-down-9-1'"></i>
+                                    </template>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-850">
+                            <!-- Loading state -->
+                            <template x-if="vlanLoading">
+                                <tr>
+                                    <td colspan="5" class="p-8 text-center text-slate-500">
+                                        <i class="fa-solid fa-spinner animate-spin text-indigo-500 mr-2"></i> Memuat data VLAN dari router...
+                                    </td>
+                                </tr>
+                            </template>
+                            
+                            <!-- Empty state -->
+                            <template x-if="!vlanLoading && filteredVlans.length === 0">
+                                <tr>
+                                    <td colspan="5" class="p-8 text-center text-slate-505">
+                                        Tidak ada VLAN yang ditemukan atau cocok dengan pencarian.
+                                    </td>
+                                </tr>
+                            </template>
+
+                            <!-- Data Rows -->
+                            <template x-for="vlan in filteredVlans" :key="vlan.name">
+                                <tr class="hover:bg-slate-850/40 transition duration-150">
+                                    <td class="p-3 font-semibold text-slate-200 flex items-center gap-2">
+                                        <div class="w-1.5 h-1.5 rounded-full" :class="vlan.active_clients > 0 ? 'bg-indigo-500 animate-pulse' : 'bg-slate-650'"></div>
+                                        <span x-text="vlan.name"></span>
+                                    </td>
+                                    <td class="p-3">
+                                        <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-300 border border-slate-700" x-text="vlan.vlan_id"></span>
+                                    </td>
+                                    <td class="p-3 text-right">
+                                        <span class="px-2 py-0.5 rounded text-xs font-semibold" :class="vlan.active_clients > 0 ? 'bg-indigo-950/40 text-indigo-400 border border-indigo-900/30' : 'bg-slate-900 text-slate-500 border border-slate-800'" x-text="vlan.active_clients + ' client'"></span>
+                                    </td>
+                                    <td class="p-3 text-right text-slate-350 font-mono font-medium">
+                                        <i class="fa-solid fa-arrow-down text-emerald-500 mr-1 opacity-70"></i>
+                                        <span x-text="vlan.formatted_rx"></span>
+                                    </td>
+                                    <td class="p-3 text-right text-slate-350 font-mono font-medium">
+                                        <i class="fa-solid fa-arrow-up text-blue-500 mr-1 opacity-70"></i>
+                                        <span x-text="vlan.formatted_tx"></span>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
                 </div>
             </div>
 
@@ -412,8 +596,6 @@
                 </form>
             </div>
         </div>
-    </div>
-
     <!-- JS Charts & Modals script -->
     <script>
         const modal = document.getElementById('log-modal');
@@ -514,6 +696,11 @@
             const container = document.getElementById('svg-chart-container');
             if (!container) return;
 
+            let locations = [];
+            let dls = [];
+            let uls = [];
+            let pings = [];
+
             // Get PHP variables translated to JS
             const logsData = @json($logs);
             
@@ -521,7 +708,7 @@
             const validLogs = logsData.filter(l => l.download !== null && l.download > 0);
 
             if (validLogs.length === 0) {
-                container.innerHTML = `<span class="text-xs text-slate-500"><i class="fa-solid fa-chart-line mr-2"></i> Isi data kecepatan (Download) untuk melihat grafik tren.</span>`;
+                container.innerHTML = `<span class="text-xs text-slate-500"><i class="fa-solid fa-chart-line mr-2"></i> Belum ada data kecepatan (Download) untuk ditampilkan di grafik tren.</span>`;
                 return;
             }
 
@@ -540,10 +727,10 @@
                 locMap[locName].count += 1;
             });
 
-            const locations = Object.keys(locMap);
-            const dls = locations.map(l => locMap[l].dl / locMap[l].count);
-            const uls = locations.map(l => locMap[l].ul / locMap[l].count);
-            const pings = locations.map(l => locMap[l].ping / locMap[l].count);
+            locations = Object.keys(locMap);
+            dls = locations.map(l => locMap[l].dl / locMap[l].count);
+            uls = locations.map(l => locMap[l].ul / locMap[l].count);
+            pings = locations.map(l => locMap[l].ping / locMap[l].count);
 
             const width = container.clientWidth || 700;
             const height = 220;
@@ -696,5 +883,101 @@
                 });
             }
         });
+
+        // Alpine.js live NMS Dashboard Controller
+        function nmsDashboard() {
+            return {
+                router: {
+                    cpu_load: 0,
+                    memory_usage: 0,
+                    free_memory: 0,
+                    total_memory: 0,
+                    uptime: 'Loading...',
+                    formatted_download: '0 bps',
+                    formatted_upload: '0 bps'
+                },
+                vlans: [],
+                vlanSearch: '',
+                vlanSortKey: 'name',
+                vlanSortAsc: true,
+                vlanLoading: true,
+
+                init() {
+                    this.fetchRouterStatus();
+                    this.fetchVlans();
+                    // Poll the Router & VLAN APIs every 10 seconds
+                    setInterval(() => {
+                        this.fetchRouterStatus();
+                        this.fetchVlans();
+                    }, 10000);
+                },
+
+                fetchRouterStatus() {
+                    fetch('/api/v1/mikrotik/resources')
+                        .then(res => res.json())
+                        .then(res => {
+                            if (res.success) {
+                                this.router = res.data;
+                            }
+                        })
+                        .catch(err => console.error("Router Status Polling Error:", err));
+                },
+
+                fetchVlans() {
+                    fetch('/api/v1/mikrotik/vlans')
+                        .then(res => res.json())
+                        .then(res => {
+                            if (res.success) {
+                                this.vlans = res.data;
+                                this.vlanLoading = false;
+                            }
+                        })
+                        .catch(err => {
+                            console.error("VLAN Polling Error:", err);
+                            this.vlanLoading = false;
+                        });
+                },
+
+                get filteredVlans() {
+                    let result = [...this.vlans];
+
+                    // Filter search
+                    if (this.vlanSearch.trim() !== '') {
+                        const search = this.vlanSearch.toLowerCase();
+                        result = result.filter(v => 
+                            v.name.toLowerCase().includes(search) || 
+                            v.vlan_id.toString().includes(search)
+                        );
+                    }
+
+                    // Sort
+                    result.sort((a, b) => {
+                        let valA = a[this.vlanSortKey];
+                        let valB = b[this.vlanSortKey];
+
+                        // Natural string sort for VLAN name/id
+                        if (typeof valA === 'string') {
+                            return this.vlanSortAsc 
+                                ? valA.localeCompare(valB, undefined, {numeric: true, sensitivity: 'base'})
+                                : valB.localeCompare(valA, undefined, {numeric: true, sensitivity: 'base'});
+                        }
+
+                        // Number sorting
+                        return this.vlanSortAsc ? valA - valB : valB - valA;
+                    });
+
+                    return result;
+                },
+
+                toggleVlanSort(key) {
+                    if (this.vlanSortKey === key) {
+                        this.vlanSortAsc = !this.vlanSortAsc;
+                    } else {
+                        this.vlanSortKey = key;
+                        this.vlanSortAsc = true;
+                    }
+                }
+            };
+        }
     </script>
 </x-app-layout>

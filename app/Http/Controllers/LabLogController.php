@@ -113,6 +113,44 @@ class LabLogController extends Controller
             ->with('success', 'Checklist lab berhasil disimpan!');
     }
 
+    // Update repaired PC status in a lab checklist log
+    public function markRepaired(Request $request, $id)
+    {
+        $request->validate([
+            'pc_name' => 'required|string|max:100',
+            'repaired_components' => 'required|array|min:1',
+            'catatan_perbaikan' => 'nullable|string|max:500',
+            'tanggal_perbaikan' => 'required|date',
+        ], [
+            'repaired_components.required' => 'Pilih minimal satu komponen yang sudah diperbaiki.',
+            'tanggal_perbaikan.required' => 'Tanggal perbaikan wajib diisi.',
+        ]);
+
+        $log = LabLog::findOrFail($id);
+        $pcData = $log->pc_data ?? [];
+        $pcName = $request->pc_name;
+
+        if (!isset($pcData[$pcName]) || !is_array($pcData[$pcName])) {
+            return redirect()->back()->with('error', "Data PC {$pcName} tidak ditemukan pada laporan ini.");
+        }
+
+        foreach ($request->repaired_components as $component) {
+            if (in_array($component, ['storage', 'kebersihan', 'keyboard_mouse', 'software'], true)) {
+                $pcData[$pcName][$component] = 'Normal';
+            }
+        }
+
+        $pcData[$pcName]['diperbaiki_pada'] = $request->tanggal_perbaikan;
+        $pcData[$pcName]['catatan_perbaikan'] = trim((string) $request->catatan_perbaikan) ?: 'Sudah diperbaiki';
+        $pcData[$pcName]['diperbaiki_oleh'] = Auth::user()->name;
+
+        $log->pc_data = $pcData;
+        $log->save();
+
+        return redirect()->route('lab-checklist.index', ['lab_name' => $log->lab_name])
+            ->with('success', "Status perbaikan {$pcName} berhasil diperbarui!");
+    }
+
     public function destroy($id)
     {
         if (!Auth::user()->isAdmin()) {

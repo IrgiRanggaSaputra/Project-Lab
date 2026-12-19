@@ -129,9 +129,9 @@
                             {{ $log->status }}
                         </span>
                     </td>
-                    <td class="text-right">{{ $log->ping !== null ? number_format($log->ping, 1) . ' ms' : '-' }}</td>
-                    <td class="text-right">{{ $log->download !== null ? number_format($log->download, 1) . ' Mbps' : '-' }}</td>
-                    <td class="text-right">{{ $log->upload !== null ? number_format($log->upload, 1) . ' Mbps' : '-' }}</td>
+                    <td class="text-right">{{ $log->ping_ms !== null ? $log->ping_ms . ' ms' : '-' }}</td>
+                    <td class="text-right">{{ $log->download_speed !== null ? number_format($log->download_speed, 1) . ' Mbps' : '-' }}</td>
+                    <td class="text-right">{{ $log->upload_speed !== null ? number_format($log->upload_speed, 1) . ' Mbps' : '-' }}</td>
                 </tr>
             @empty
                 <tr>

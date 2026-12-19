@@ -49,6 +49,22 @@ This project is a full-stack Laravel web application that aggregates **Network C
     *   *Admin Role*: Full access to add/delete locations, edit/delete logs, delete checklists, reset database default state.
     *   *IT Support Role*: Restricted access focused on monitoring and inputting check values (logs & checklists). Blocked from destructive and configuration actions.
 
+#### 2.6 Section 5: Real-Time Speed Test Module (Speedtest.net Experience)
+*   **Interactive Gauge & Speedometer**:
+    *   Dynamic SVG gauge with calibrated dial (0 to 1000+ Mbps) and smooth needle animation.
+    *   Ambient neon glow effects, live digital readout, and interactive central "MULAI" / "GO" pulsating button.
+*   **Speed Measurement Engine**:
+    *   *Latency (Ping & Jitter)*: Microsecond precision HTTP RTT & RFC 3550 jitter calculation across 10 sample iterations.
+    *   *Download Bandwidth*: Multi-stream parallel binary downloads with live rolling Mbps telemetry.
+    *   *Upload Bandwidth*: Multi-stream parallel binary payload uploads via `xhr.upload.onprogress`.
+    *   *Real-Time Waveform Graph*: Live SVG sparkline displaying bandwidth variations over time.
+*   **Network Performance & Use-Case Matrix**:
+    *   Automated ratings for Online Gaming (Pro/Casual), 4K UHD Streaming, Video Conference (HD Zoom/Meet), and 1GB file transfer estimation.
+*   **Direct Integration with Network Log**:
+    *   Save test results directly to MySQL `log_jaringan` table with selected location (`lokasi_id`), automated status classification (`Excellent`, `Good`, `Bad`), and custom remarks.
+    *   Local history persistence with `localStorage` and shareable formatted summary clipboard copy.
+
+
 ---
 
 ### 3. Database Schema

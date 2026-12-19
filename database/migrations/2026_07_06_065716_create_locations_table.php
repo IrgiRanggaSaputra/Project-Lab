@@ -14,6 +14,12 @@ return new class extends Migration
         Schema::create('lokasi', function (Blueprint $table) {
             $table->id();
             $table->string('nama_lokasi');
+            $table->string('gedung');
+            $table->integer('lantai');
+            $table->string('ip_address');
+            $table->string('mac_address')->nullable();
+            $table->string('snmp_community')->default('public');
+            $table->boolean('is_monitored')->default(true);
             $table->timestamps();
         });
     }

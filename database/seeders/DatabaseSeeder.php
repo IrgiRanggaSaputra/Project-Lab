@@ -38,19 +38,27 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // Seed default lab devices
-        $labs = [
-            'Lab 1' => 30,
-            'Lab 2' => 20,
-            'Lab 3' => 15,
-        ];
-
-        foreach ($labs as $labName => $count) {
-            for ($i = 1; $i <= $count; $i++) {
-                \App\Models\LabDevice::create([
-                    'lab_name' => $labName,
-                    'device_name' => sprintf("PC-%02d", $i),
-                ]);
-            }
+        for ($i = 1; $i <= 12; $i++) {
+            \App\Models\LabDevice::create([
+                'lab_name' => 'Lab 1 (A101)',
+                'device_name' => sprintf("AIO-%02d", $i),
+            ]);
         }
+        for ($i = 1; $i <= 24; $i++) {
+            \App\Models\LabDevice::create([
+                'lab_name' => 'Lab 1 (A101)',
+                'device_name' => sprintf("MSI-%02d", $i),
+            ]);
+        }
+        for ($i = 1; $i <= 30; $i++) {
+            \App\Models\LabDevice::create([
+                'lab_name' => 'Lab 2 (B201)',
+                'device_name' => sprintf("PC-%02d", $i),
+            ]);
+        }
+
+        $this->call([
+            LabLogSeeder::class,
+        ]);
     }
 }

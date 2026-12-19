@@ -14,14 +14,23 @@ return new class extends Migration
         Schema::create('log_jaringan', function (Blueprint $table) {
             $table->id();
             $table->foreignId('lokasi_id')->constrained('lokasi')->onDelete('cascade');
-            $table->string('hari_group');
+            $table->integer('ping_ms')->nullable();
+            $table->float('download_speed')->nullable();
+            $table->float('upload_speed')->nullable();
+            $table->float('jitter')->default(0);
+            $table->float('packet_loss')->default(0);
+            $table->enum('status', ['Excellent', 'Good', 'Bad']);
+            $table->enum('source', ['Auto-Ping', 'Speedtest-Agent', 'Manual'])->default('Manual');
+            $table->text('keterangan')->nullable();
+
+            // Legacy columns to prevent dashboard / views from crashing during Phase 1 transition
+            $table->string('hari_group')->nullable();
             $table->date('tanggal')->nullable();
-            $table->string('hari');
-            $table->string('status');
+            $table->string('hari')->nullable();
             $table->double('ping')->nullable();
             $table->double('download')->nullable();
             $table->double('upload')->nullable();
-            $table->text('keterangan')->nullable();
+
             $table->timestamps();
         });
     }

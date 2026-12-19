@@ -27,3 +27,11 @@
 - [x] Uji coba validasi form (memastikan input kosong atau salah tipe data tertolak).
 - [x] Uji coba otomatisasi status ketika input ping tinggi (>65ms).
 - [x] Deploy aplikasi ke server lokal (XAMPP/Docker) atau server production.
+
+## Phase 6: Fitur Speed Test Real-Time (Speedtest.net Experience)
+- [x] Buat `SpeedtestController` dengan endpoint pengukuran Ping/RTT, Download Stream, Upload Sink, dan Client Info.
+- [x] Buat UI Speedometer Interaktif dengan SVG Gauge, Jarum Animasi (-120° s.d. +120°), dan Tombol "MULAI" beranimasi Pulsing Glow.
+- [x] Implementasi Real-Time Waveform Sparkline Graph untuk memantau fluktuasi bandwidth secara langsung.
+- [x] Integrasi Matriks Kualitas Koneksi (Gaming Online, Streaming 4K, Video Call Zoom, dan Estimasi Download 1GB).
+- [x] Buat Modal "Simpan ke Log Jaringan" untuk menyimpan hasil uji langsung ke database MySQL `log_jaringan`.
+- [x] Tambahkan fitur Riwayat Pengujian (LocalStorage), Salin Ringkasan Hasil, dan integrasi navigasi Navbar & Dashboard.

@@ -1,48 +1,51 @@
+version: '3.8'
 services:
+  # 1. Container PHP (Aplikasi Laravel)
   app:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: project-lab-app
+    container_name: laravel_app
     restart: unless-stopped
-    working_dir: /var/www/html
+    working_dir: /var/www
     volumes:
-      - .:/var/www/html
+      - ./:/var/www
     networks:
-      - project-lab-network
+      - laravel_network
 
+  # 2. Container Nginx (Web Server)
   web:
     image: nginx:alpine
-    container_name: project-lab-web
+    container_name: laravel_web
     restart: unless-stopped
     ports:
-      - "8080:80"
+      - "80:80"
     volumes:
-      - .:/var/www/html
+      - ./:/var/www
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - laravel_network
     depends_on:
       - app
-    networks:
-      - project-lab-network
 
+  # 3. Container MySQL (Database)
   db:
     image: mysql:8.0
-    container_name: project-lab-db
+    container_name: laravel_db
     restart: unless-stopped
-    ports:
-      - "3306:3306"
     environment:
-      MYSQL_DATABASE: project_lab
-      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: ${DB_DATABASE:-laravel}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-root}
+      MYSQL_USER: ${DB_USERNAME:-laravel}
     volumes:
-      - dbdata:/var/lib/mysql
+      - db_data:/var/lib/mysql
     networks:
-      - project-lab-network
+      - laravel_network
 
 networks:
-  project-lab-network:
+  laravel_network:
     driver: bridge
 
 volumes:
-  dbdata:
-    driver: local
+  db_data:
